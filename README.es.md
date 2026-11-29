@@ -4,7 +4,8 @@
 4,5 millones de parámetros, sin servidor, sin cuenta. Hecha sobre [tiny-voca](https://github.com/n4ze3m/tiny-voca)
 y el modelo en español [tiny-voca-es](https://huggingface.co/marcosmaceo/tiny-voca-es).
 
-[English](README.md) · **Demo: <https://lutheraninstitute.github.io/tiny-voca-latam/web/>** · [Hoja de ruta](ROADMAP.md)
+[English](README.md) · **Demo: <https://lutheraninstitute.github.io/tiny-voca-latam/web/>** · [Hoja de ruta](ROADMAP.md) ·
+**Laboratorio de voz: [grabar](https://lutheraninstitute.github.io/tiny-voca-latam/lab/grabar/) · [cómo funciona](lab/README.es.md)**
 
 > L:// Instituto Luterano Latinoamericano · #opensourceware · *Make something agents want.*
 
@@ -36,8 +37,9 @@ es-419: o l a , ¿ k o m o  e s t a s ? oɪ  a s e m o s  u n  m u n d o .
   sonidos son de Latinoamérica; la entonación, el ritmo y el timbre siguen siendo de las voces de
   España que aprendió el modelo. Todavía no es una voz mexicana ni guatemalteca.
 - Las voces latinoamericanas de verdad (México, Centroamérica con Guatemala, LATAM neutro) son la
-  [fase 2](ROADMAP.md): planeadas, **no entrenadas**, y requieren un entrenamiento pagado en GPU
-  que aún no está aprobado.
+  [fase 2](ROADMAP.md): **todavía no entrenadas**. La fase 2 ya tiene un **camino de $0**: el
+  [laboratorio de voz](lab/README.es.md) graba voces con consentimiento en el navegador y entrena en la GPU gratuita
+  de Kaggle (semanas de cuota gratuita, no horas).
 - Fonemas raros (la ʃ de Xela o Mixco) casi no aparecían en los datos castellanos y pueden sonar más débiles.
 - La demo descarga unos 22 MB la primera vez (el modelo desde Hugging Face y ONNX Runtime desde
   jsDelivr), solo después de tocar **Activar voz**. El texto nunca sale de tu dispositivo.
@@ -69,6 +71,10 @@ node render.mjs --samples ../samples
 
 **Voz del æ LAB:** el adaptador `lang=es` está en [`integrations/ae-voice/`](integrations/ae-voice/).
 
+**Presta tu voz (fase 2):** [lab/grabar](https://lutheraninstitute.github.io/tiny-voca-latam/lab/grabar/) graba frase por
+frase en tu navegador, con pantalla de consentimiento y la licencia que tú eliges (CC0 o CC BY-SA 4.0), y exporta un .zip.
+No se sube nada. *Ninguna voz se clona sin permiso de la persona.* Entrenamiento: [`lab/kaggle/`](lab/kaggle/).
+
 ## Verificado (2026-11-29)
 
 - Los archivos del modelo coinciden con su SHA-256 fijado; la tabla de símbolos del modelo es igual a la del front end (61).
@@ -82,7 +88,9 @@ node render.mjs --samples ../samples
 - **tiny-voca-es** de [marcosmaceo](https://huggingface.co/marcosmaceo/tiny-voca-es) /
   [stdevMac](https://github.com/stdevMac/tiny-voca), Apache-2.0: el modelo en español, el front end y el eSpeak en WASM.
 - **eSpeak NG** ([espeak-ng](https://github.com/espeak-ng/espeak-ng)), GPL-3.0 o posterior.
-- ONNX Runtime (MIT). Frases de Mozilla Common Voice (CC0) para la fase 2.
+- ONNX Runtime (MIT). Frases de Mozilla Common Voice (CC0) en `lab/grabar/frases.txt`.
+- Datos de entrenamiento del laboratorio (los descarga el cuaderno, no están en este repo): OpenSLR SLR61/71/72/73/75 de
+  Google, CC BY-SA 4.0.
 
 Sin afiliación ni respaldo de ninguno de ellos. Ver [NOTICE.md](NOTICE.md).
 

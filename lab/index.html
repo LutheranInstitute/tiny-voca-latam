@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- tiny-voca-latam · L:// Instituto Luterano Latinoamericano · SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>laboratorio de voz · tiny-voca-latam</title>
+<meta name="description" content="Camino de $0 para entrenar voces latinoamericanas abiertas: graba en tu navegador, entrena en Kaggle, publica ONNX.">
+<meta name="color-scheme" content="light">
+<style>
+  :root { --paper:#f4efe3; --ink:#111; --soft:#5b574e; --line:#111; --y:#f2c230; --b:#2f5fd0; --g:#2f9a5a; }
+  * { box-sizing:border-box; } html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 64px; }
+  header { display:flex; align-items:center; gap:14px; border-bottom:1.5px solid var(--line); padding-bottom:14px; }
+  .stack { display:grid; gap:3px; } .stack i { display:block; width:14px; height:14px; border:1.5px solid var(--ink); }
+  .stack i:nth-child(1){background:var(--y)} .stack i:nth-child(2){background:var(--b)} .stack i:nth-child(3){background:var(--g)}
+  h1 { font:800 clamp(28px,6vw,44px)/1 "Arial Narrow", "Roboto Condensed", Impact, sans-serif; text-transform:uppercase; margin:0; }
+  h2 { font:800 14px ui-monospace, Menlo, monospace; text-transform:uppercase; margin:26px 0 8px; }
+  .tag { font:600 12px/1.2 ui-monospace, Menlo, monospace; color:var(--soft); margin-top:6px; }
+  .rule { border:1.5px solid var(--line); background:var(--y); padding:10px 14px; font:800 15px ui-monospace, Menlo, monospace; margin:18px 0; }
+  ol.steps { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  ol.steps li { border:1.5px solid var(--line); background:#fffdf7; padding:12px 14px; }
+  ol.steps b { font:800 13px ui-monospace, Menlo, monospace; text-transform:uppercase; display:block; }
+  .go { display:inline-block; border:1.5px solid var(--line); background:var(--y); padding:12px 18px; font:800 15px ui-monospace, Menlo, monospace; text-transform:uppercase; color:var(--ink); text-decoration:none; margin-top:14px; }
+  .en { color:var(--soft); font-size:14px; }
+  footer { margin-top:34px; border-top:1.5px solid var(--line); padding-top:10px; font:12px ui-monospace, Menlo, monospace; color:var(--soft); }
+  footer::before { content:">_ "; } a { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div><h1>laboratorio de voz</h1><div class="tag">TINY-VOCA-LATAM · FASE 2 · CAMINO DE $0</div></div>
+  </header>
+  <div class="rule">Ninguna voz se clona sin permiso de la persona.</div>
+  <p>Voces latinoamericanas abiertas, sin servidor y sin pagar GPU. <span class="en" lang="en">Open Latin American voices, no server, no paid GPU.</span></p>
+  <ol class="steps">
+    <li><b>1 · grabar</b>Frase por frase en tu navegador, con consentimiento y licencia que tú eliges. Nada se sube: descargas un .zip.</li>
+    <li><b>2 · entrenar</b>Cuaderno de Kaggle (GPU T4 gratuita, sesiones de 12 h que se encadenan con <code>--resume</code>). Semanas de cuota gratuita, no horas.</li>
+    <li><b>3 · publicar</b>Modelo ONNX con SHA-256 y licencia de datos; se fija en la demo como en la fase 1.</li>
+  </ol>
+  <a class="go" href="./grabar/">Ir a grabar</a>
+  <h2>Más</h2>
+  <p><a href="https://github.com/LutheranInstitute/tiny-voca-latam/blob/main/lab/README.es.md">cómo funciona (español)</a> ·
+    <a href="https://github.com/LutheranInstitute/tiny-voca-latam/blob/main/lab/README.md">how it works (English)</a> ·
+    <a href="https://github.com/LutheranInstitute/tiny-voca-latam/blob/main/lab/kaggle/tiny-voca-latam-train.ipynb">cuaderno Kaggle</a> ·
+    <a href="./grabar/frases.txt">frases (CC0)</a> · <a href="../web/">demo de voz</a></p>
+  <footer>L:// Instituto Luterano Latinoamericano · #opensourceware</footer>
+</main>
+</body>
+</html>

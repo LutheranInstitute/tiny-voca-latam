@@ -1,0 +1,147 @@
+¿A qué hora sale la camioneta para Xela?
+¿Cuánto cuestan los tamales de chipilín en el mercado?
+¿Ya probaste el pozole que hace mi abuela?
+¿Vamos a Antigua Guatemala el próximo sábado?
+¿Desde cuándo vives en Mixco?
+¿Has visto el lago de Atitlán al amanecer?
+¿Me regalas un vaso de atol de elote, por favor?
+¿Dónde queda la parada del autobús para Oaxaca?
+¿Cuántos quetzales le debo, señora?
+¿Usted sabe si el mercado de Chichicastenango abre los jueves?
+¿Por qué no me avisaste que venías a Monterrey?
+¿Quieres frijoles negros o refritos con tu desayuno?
+¿Cómo se dice esta palabra en quiché?
+¿Ustedes ya conocen las pirámides de Tikal?
+¿Llegaste bien a Ciudad de México?
+¿A cuánto está el kilo de aguacate hoy?
+¿Te acuerdas de aquella feria en Huehuetenango?
+¿Quién trajo las pupusas para la reunión?
+¿Puedo pagar con pesos o solo con dólares?
+¿Cuándo empieza la clase de computación?
+¿Ya terminaste la tarea de matemáticas?
+¿Hace mucho frío en Quetzaltenango en diciembre?
+¿Vienes con nosotros a la playa de Puerto Escondido?
+¿Le pongo chile a tus tacos o los quieres sin picante?
+¿Sabes manejar en el tráfico de Guadalajara?
+¿Por qué está tan caro el pasaje a Cobán?
+¿Me ayudas a cargar estas cajas a la camioneta?
+¿Cuál es tu comida favorita de Yucatán?
+¿Qué opinas del nuevo proyecto de la escuela?
+¿Hay que llevar suéter para subir al volcán?
+¿Ustedes van a misa el domingo temprano?
+¿Ya viste cuánto creció la ceiba del parque?
+¿Se puede nadar en el río hoy o está crecido?
+¿Quién va a cuidar al chucho mientras viajamos?
+¿Dónde compraste ese huipil tan bonito?
+¿Cuánto se hace de Tegucigalpa a San Salvador?
+¿Ya le llamaste a tu mamá esta semana?
+¿Prefieres café de olla o chocolate caliente?
+¿A qué hora cierran la biblioteca los viernes?
+¿Tienes cambio de cien pesos?
+¿Me prestas tu cuaderno para copiar los apuntes?
+¿Has escuchado cantar al quetzal en la selva?
+¿Quién ganó el partido de anoche?
+¿Vamos a comer elotes al parque central?
+¿En qué colonia vives ahora?
+¿Ya está lista la masa para las tortillas?
+¿Por qué llueve tanto en Escuintla en octubre?
+¿Cuántos estudiantes vinieron a la clase de hoy?
+¿Usted me puede explicar cómo llegar a la terminal?
+¿Te gustaría aprender a programar este año?
+¿Es cierto que en Mérida hace calor todo el año?
+¿Ya mandaste el correo a la directora?
+¿Dónde guardaste las llaves de la casa?
+¿Quieres que te acompañe al doctor mañana?
+¿Cuántos kilómetros hay de McAllen a Reynosa?
+¿Por qué no probamos los jocotes que trajo tu tía?
+¿Sabes si el volcán de Fuego sigue activo?
+¿Ya escogiste la canción para la boda?
+¿Cuándo regresas de Chiapas?
+¿Puedes repetir la pregunta un poco más despacio?
+¿Me puedes decir la hora, por favor?
+¿Qué vamos a cenar esta noche?
+¿Hay chamba para todos en la cosecha de café?
+¿Ya le diste de comer a las gallinas?
+¿Cómo amaneciste hoy, mijo?
+¿Por qué está cerrada la panadería de la esquina?
+¿Cuál camino es más corto para llegar a Xalapa?
+¿Vas a votar en las próximas elecciones?
+¿Ustedes también hablan español en Texas?
+¿Me recomiendas un buen libro para el viaje?
+¿Ya viene el agua o todavía no hay servicio?
+¿A quién le toca lavar los trastes hoy?
+¿Te sabes la letra del himno nacional?
+¿Quieres que pasemos por Puebla de regreso?
+¿Hasta qué hora atiende la farmacia?
+¡Qué bonito está el lago de Atitlán esta mañana!
+¡Ay, se me olvidaron los tamales en el carro!
+¡Bienvenidos a Oaxaca, tierra del mezcal y del mole!
+¡Qué rico huele el café recién tostado!
+¡No manches, ya son las once de la noche!
+¡Qué chilero tu nuevo trabajo, vos!
+¡Feliz cumpleaños, abuelita, que Dios la bendiga!
+¡Cuidado con el perro, que muerde!
+¡Por fin llegamos a Xela después de seis horas!
+¡Qué calor hace hoy en Monterrey!
+¡Ándale, que se nos va el autobús!
+¡Gracias por venir desde tan lejos!
+¡Mira cómo vuela el quetzal sobre la ceiba!
+¡Qué sabrosas están estas pupusas de queso!
+¡Ya basta de tanto ruido, por favor!
+¡Felicidades a todos los graduados de este año!
+¡Qué susto me diste, patojo!
+¡Bendito sea Dios, ya llovió en el campo!
+¡Vámonos a la feria de Huehuetenango!
+¡Esa canción me recuerda a mi pueblo!
+¡Qué buena idea tuviste, compañera!
+¡Arriba los corazones, que todavía hay esperanza!
+¡No te olvides de traer las tortillas!
+¡Qué lindo amanecer sobre los volcanes!
+¡Ojalá que mañana no llueva!
+¡Corre, que empieza la procesión!
+¡Qué grande está la plaza de Ciudad de México!
+¡Me encantó el mole negro de tu mamá!
+¡Ya era hora de que llegaras!
+¡Qué emoción conocer por fin las ruinas de Tikal!
+¡Cállate, que no oigo la radio!
+¡Viva la Independencia de Centroamérica!
+¡Esto sí que es un buen desayuno chapín!
+¡Qué tráfico tan horrible hay en Guadalajara!
+¡Nos vemos el domingo en la iglesia!
+¡Lo logramos, aprobamos el examen!
+¡Qué frío hace en Quetzaltenango por las mañanas!
+¡Fíjate bien antes de cruzar la calle!
+¡Qué alegría verte otra vez, hermano!
+¡Ese chucho no deja de ladrar!
+¡Ay, qué rico está el atol de elote!
+¡Apúrate, que ya cierran el mercado!
+¡Felicidades por tu primer trabajo!
+¡Qué bonitos colores tiene ese huipil!
+¡Ya está lista la comida, vengan a la mesa!
+¡Qué playa tan hermosa la de Puerto Escondido!
+¡No puede ser, se fue la luz otra vez!
+¡Muchas gracias por todo, maestra!
+¡Qué paciencia tienes con los niños!
+¡Cuidado, que el comal está muy caliente!
+¡Qué maravilla de vista desde el volcán!
+¡Échale ganas, que tú puedes!
+¡Ya aprendí a escribir mi primer programa!
+¡Qué ruido hacen los pericos en la mañana!
+¡Gracias a Dios llegamos con bien!
+¡Qué sabor tan especial tiene la cochinita pibil!
+¡Mira qué grande está la luna esta noche!
+¡Ahorita vengo, no se vayan!
+¡Qué buena chamba hiciste con el jardín!
+¡Vamos a bailar marimba en la fiesta!
+¡Qué rápido pasa el tiempo!
+¡Otra vez perdió mi equipo!
+¡Qué tranquilo es el pueblo de Cobán!
+¡Feliz Navidad a toda la familia!
+¡Ponte el suéter, que está haciendo frío!
+¡Qué gusto conocerla, señora!
+¡Sí se puede, compañeros!
+¡Ya llegó la primavera a Chiapas!
+¡Bienvenidos a la clase de transformación digital!
+¡Qué cielo tan azul hay en Mérida!
+¡No te rindas, vas muy bien!
+¡Qué orgullo ver a mis hijos estudiar!

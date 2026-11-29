@@ -12,8 +12,26 @@
 
 ## Phase 2 · not trained yet · native LATAM voices
 
-> **Status: plan only. Nothing here has been trained, generated or rented.**
-> Phase 2 spends money on a rented GPU and needs Yael's explicit go-ahead first.
+> **Status: not trained yet. Phase 2 now has a $0 path** (approved by Yael, 2026-11-29): the
+> [voice lab](lab/README.md). Nothing has been trained, generated or rented so far.
+
+### $0 path · the voice lab (`lab/`)
+
+| step | where | status |
+| --- | --- | --- |
+| record consented voices, one sentence at a time, in the browser; export a zip (WAV 48 kHz + `metadata.csv` + `consent.json`) | [`lab/grabar/`](lab/grabar/) · [live](https://lutheraninstitute.github.io/tiny-voca-latam/lab/grabar/) | **shipped**, tested headless with a fake mic |
+| 1,647 prompts: 1,500 Common Voice (CC0) + 147 Mesoamerican questions/exclamations (CC0) | [`lab/grabar/frases.txt`](lab/grabar/frases.txt) | **shipped** |
+| Kaggle notebook (free T4, 12 h sessions chained with `--resume`): OpenSLR SLR71/72/73/75 pretraining and/or consented recordings → Whisper screening → features → alignment → training → ONNX + SHA-256 | [`lab/kaggle/`](lab/kaggle/) | **shipped**, CPU dry run only; never run on a GPU |
+| 2a · OpenSLR multi-dialect pretraining (`MODE="a"`) | Kaggle | to run · expect **weeks** of free quota, not hours |
+| 2b · record 1–2 speakers each from Mexico and Guatemala; fine-tune (`MODE="b"`) | lab/grabar + Kaggle | to record |
+| 2c · native listeners, Whisper WER, Hugging Face release, pin in `web/model.js` | | after 2b |
+
+Rules: *Ninguna voz se clona sin permiso de la persona.* OpenSLR voices are pretraining only and are not published as
+selectable voices. Weights trained on OpenSLR (CC BY-SA 4.0) or on CC BY-SA recordings are released under CC BY-SA 4.0.
+
+### Paid route (optional, not approved) · synthetic teacher voices
+
+The plan below spends money on a rented GPU and needs Yael's explicit go-ahead first. It stays as an alternative.
 
 ### Goal
 
@@ -73,7 +91,8 @@ adds the neutral pair once 2a is validated by ear.
 - A native listener from Mexico and one from Guatemala rate every voice; no release without both.
 - Whisper WER on a held-out LATAM test set ≤ the es-ES model's on its own test set.
 - No θ, no ʎ in any training token (test).
-- Model card states: synthetic teacher voices, not recordings of real people.
+- Model card states where every voice comes from: synthetic teacher voices, or real people who recorded with
+  `lab/grabar` consent (alias, license), plus the OpenSLR pretraining data.
 
 ### Scripts
 

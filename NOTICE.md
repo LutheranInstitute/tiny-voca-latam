@@ -14,10 +14,15 @@ This project is not affiliated with or endorsed by the authors listed below. #op
 | Spanish text front end (`frontend.js`), sentence splitter (`sentences.js`), audio player (`player.js`) | `web/vendor/tiny-voca-es/` | Apache-2.0 ([`web/vendor/tiny-voca-es/LICENSE-Apache-2.0.txt`](web/vendor/tiny-voca-es/LICENSE-Apache-2.0.txt)) | stdevMac/tiny-voca `site/` at commit `a4bf2bd979fc40b1bd7e34e13c0164db627d14ec`, copied unmodified |
 | Web worker (`worker.js`) | `web/` | Apache-2.0 original, modifications GPL-3.0-or-later | adapted from stdevMac/tiny-voca `site/worker.js` at `a4bf2bd`; changes listed in the file header |
 | **tiny-voca-es** model (`tiny-voca-es.onnx`, `tiny-voca-es.json`) | **not in this repo**; downloaded at run time after a tap | Apache-2.0 | Hugging Face `marcosmaceo/tiny-voca-es`, revision `9898eaef9b245d7a5240156eed919ee1bd2a9b84` |
-| tiny-voca architecture and training recipe | (phase 2 plan) | Apache-2.0 | github.com/n4ze3m/tiny-voca |
+| tiny-voca architecture and training recipe | used by `lab/kaggle/` (not vendored) | Apache-2.0 | github.com/n4ze3m/tiny-voca |
 | ONNX Runtime Web 1.22.0 | loaded from jsDelivr at run time | MIT | `onnxruntime-web@1.22.0` |
 | ONNX Runtime Node 1.22.0 | `tools/` dev dependency (npm) | MIT | `onnxruntime-node@1.22.0` |
-| Mozilla Common Voice Spanish sentences | (phase 2 plan, not in repo) | CC0-1.0 | github.com/common-voice/common-voice |
+| Mozilla Common Voice Spanish sentences (1,500 selected) | `lab/grabar/frases.txt` part A | CC0-1.0 | github.com/common-voice/common-voice `server/data/es/sentence-collector.txt` at commit `5bdee4fa8574b393d1dfea48846e945daf63fe61` (blob `9c732048302821f90d3d88de9b7ce197bb0c1ace`); selected by `lab/grabar/frases.py`, text unmodified except Unicode NFC, collapsed double spaces and a final period where none |
+| Prompts written for this project (147) | `lab/grabar/frases.txt` part B, `lab/grabar/frases-propias.txt` | CC0-1.0 | L:// Instituto Luterano Latinoamericano |
+| OpenSLR SLR61, SLR71, SLR72, SLR73, SLR75 (Google crowdsourced Latin American Spanish speech) | **not in this repo**; downloaded by `lab/kaggle/tiny-voca-latam-train.ipynb` | CC BY-SA 4.0 | openslr.org/61, /71, /72, /73, /75. Share-alike: weights trained on them are released under CC BY-SA 4.0 with attribution |
+| Recordings made with `lab/grabar` | **not in this repo**; exported by each speaker | CC0-1.0 or CC BY-SA 4.0, chosen by the speaker in `consent.json` | the speaker |
+| tiny-voca (stdevMac fork) code, eSpeak NG 1.52.0 source | **not in this repo**; cloned/built by the notebook | Apache-2.0; GPL-3.0-or-later | stdevMac/tiny-voca `a4bf2bd979fc40b1bd7e34e13c0164db627d14ec`; espeak-ng tag `1.52.0` |
+| Whisper `small` (CTranslate2 conversion), wav2vec2 phoneme aligner | **not in this repo**; downloaded at run time by the notebook / upstream | MIT (`Systran/faster-whisper-small`); Apache-2.0 (`facebook/wav2vec2-lv-60-espeak-cv-ft`) | Hugging Face |
 
 ## Pinned SHA-256
 

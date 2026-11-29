@@ -4,7 +4,8 @@
 4.5M parameters, no server, no account. Built on [tiny-voca](https://github.com/n4ze3m/tiny-voca)
 and the Spanish model [tiny-voca-es](https://huggingface.co/marcosmaceo/tiny-voca-es).
 
-[Español](README.es.md) · **Demo: <https://lutheraninstitute.github.io/tiny-voca-latam/web/>** · [Roadmap](ROADMAP.md)
+[Español](README.es.md) · **Demo: <https://lutheraninstitute.github.io/tiny-voca-latam/web/>** · [Roadmap](ROADMAP.md) ·
+**Voice lab: [record](https://lutheraninstitute.github.io/tiny-voca-latam/lab/grabar/) · [how it works](lab/README.md)**
 
 > L:// Instituto Luterano Latinoamericano · #opensourceware · *Make something agents want.*
 
@@ -36,8 +37,8 @@ es-419: o l a , ¿ k o m o  e s t a s ? oɪ  a s e m o s  u n  m u n d o .
   American; the intonation, rhythm and timbre are still the Spanish voices the model learned.
   It is not a Mexican or Guatemalan voice yet.
 - True LATAM voices (Mexico, Central America incl. Guatemala, neutral LATAM) are
-  [phase 2](ROADMAP.md): planned, **not trained**, and they need a paid GPU run that has not
-  been approved yet.
+  [phase 2](ROADMAP.md): **not trained yet**. Phase 2 now has a **$0 path**: the [voice lab](lab/README.md)
+  records consented voices in the browser and trains on Kaggle's free GPU (weeks of free quota, not hours).
 - Rare phones (ʃ in Xela, Mixco) were seldom in the Castilian training data and may sound weaker.
 - The browser demo downloads ~22 MB the first time (model from Hugging Face, ONNX Runtime from
   jsDelivr), only after you tap **Activar voz**. Text never leaves your device.
@@ -69,6 +70,10 @@ node render.mjs --samples ../samples
 
 **æ LAB voice:** see [`integrations/ae-voice/`](integrations/ae-voice/) for the `lang=es` adapter.
 
+**Lend your voice (phase 2):** [lab/grabar](https://lutheraninstitute.github.io/tiny-voca-latam/lab/grabar/) records one
+sentence at a time in your browser, with a consent screen and a license you choose (CC0 or CC BY-SA 4.0), and exports a zip.
+Nothing is uploaded. *Ninguna voz se clona sin permiso de la persona.* Training: [`lab/kaggle/`](lab/kaggle/).
+
 ## Layout
 
 ```
@@ -77,7 +82,8 @@ web/espeak/     eSpeak NG 1.52.0 WebAssembly (GPL-3.0, vendored)
 web/vendor/     tiny-voca-es front end, sentence splitter, player (Apache-2.0, vendored)
 tools/          Node CLI + tests
 integrations/   ae-voice adapter
-phase2/         LATAM voices plan: voices.json draft, scripts skeleton (not run)
+lab/            phase 2 at $0: grabar/ (browser recorder + CC0 prompts), kaggle/ (training notebook)
+phase2/         LATAM voices plan (paid synthetic-teacher route): voices.json draft, scripts skeleton (not run)
 ```
 
 ## Verified (2026-11-29)
@@ -93,7 +99,8 @@ phase2/         LATAM voices plan: voices.json draft, scripts skeleton (not run)
 - **tiny-voca-es** by [marcosmaceo](https://huggingface.co/marcosmaceo/tiny-voca-es) /
   [stdevMac](https://github.com/stdevMac/tiny-voca), Apache-2.0: the Spanish model, front end and eSpeak WASM build.
 - **eSpeak NG** ([espeak-ng](https://github.com/espeak-ng/espeak-ng)), GPL-3.0-or-later.
-- ONNX Runtime (MIT). Mozilla Common Voice sentences (CC0) for phase 2.
+- ONNX Runtime (MIT). Mozilla Common Voice sentences (CC0) in `lab/grabar/frases.txt`.
+- Phase 2 lab training data (downloaded by the notebook, not in this repo): OpenSLR SLR61/71/72/73/75 by Google, CC BY-SA 4.0.
 
 Not affiliated with or endorsed by any of them. See [NOTICE.md](NOTICE.md).
 

@@ -1,0 +1,458 @@
+<!doctype html>
+<!-- tiny-voca-latam · L:// Instituto Luterano Latinoamericano · SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grabar · tiny-voca-latam · estudio de voz en tu navegador</title>
+<meta name="description" content="Estudio de grabación abierto para entrenar voces latinoamericanas de tiny-voca-latam. Graba frase por frase en tu navegador; nada se sube a ningún servidor.">
+<meta name="color-scheme" content="light">
+<!-- Nothing leaves this page: the only request it makes is ./frases.txt on the same site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data: blob:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<style>
+  :root { --paper:#f4efe3; --ink:#111; --soft:#5b574e; --line:#111; --y:#f2c230; --b:#2f5fd0; --g:#2f9a5a; --r:#c8402e; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 64px; }
+  header { display:flex; align-items:center; gap:14px; border-bottom:1.5px solid var(--line); padding-bottom:14px; }
+  .stack { display:grid; gap:3px; }
+  .stack i { display:block; width:14px; height:14px; border:1.5px solid var(--ink); }
+  .stack i:nth-child(1){background:var(--y)} .stack i:nth-child(2){background:var(--b)} .stack i:nth-child(3){background:var(--g)}
+  h1 { font:800 clamp(28px,6vw,44px)/1 "Arial Narrow", "Roboto Condensed", Impact, sans-serif; letter-spacing:.01em; text-transform:uppercase; margin:0; }
+  h2 { font:800 14px ui-monospace, Menlo, monospace; text-transform:uppercase; margin:22px 0 8px; }
+  .tag { font:600 12px/1.2 ui-monospace, Menlo, monospace; color:var(--soft); margin-top:6px; }
+  p.lead { font-size:18px; margin:22px 0 8px; }
+  .en { color:var(--soft); font-size:14px; margin:0 0 14px; }
+  .rule { border:1.5px solid var(--line); background:var(--y); padding:10px 14px; font:800 15px ui-monospace, Menlo, monospace; margin:18px 0; }
+  label.f { font:700 12px ui-monospace, Menlo, monospace; text-transform:uppercase; letter-spacing:.06em; display:block; margin:16px 0 6px; }
+  input[type=text], select { width:100%; font:17px inherit; padding:10px 12px; color:var(--ink); background:#fffdf7; border:1.5px solid var(--line); border-radius:0; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opts label { border:1.5px solid var(--line); padding:7px 11px; cursor:pointer; font:600 14px ui-monospace, Menlo, monospace; background:#fffdf7; }
+  .opts input { margin:0 6px 0 0; }
+  .opts label:has(input:checked) { background:var(--ink); color:var(--paper); }
+  .consent { border:1.5px dashed var(--line); background:#fffdf7; padding:12px 14px; font-size:15px; margin-top:16px; }
+  .consent ol { margin:6px 0 0; padding-left:20px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:14px 0; font-weight:600; }
+  .check input { width:22px; height:22px; flex:none; margin-top:2px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .go { border:1.5px solid var(--line); background:var(--y); padding:12px 18px; font:800 15px ui-monospace, Menlo, monospace; text-transform:uppercase; cursor:pointer; color:var(--ink); }
+  .go[disabled] { opacity:.45; cursor:default; }
+  .ghost { background:transparent; }
+  .rec { background:var(--r); color:#fff; }
+  .rec.on { background:var(--ink); }
+  kbd { font:700 11px ui-monospace, Menlo, monospace; border:1px solid currentColor; padding:0 4px; margin-left:6px; opacity:.8; }
+  #sentence { font:600 clamp(22px,4.6vw,32px)/1.3 ui-sans-serif, system-ui, sans-serif; background:#fffdf7; border:1.5px solid var(--line); padding:22px 20px; min-height:130px; margin:14px 0; }
+  #meta { font:13px ui-monospace, Menlo, monospace; color:var(--soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .meter { height:16px; border:1.5px solid var(--line); background:#fffdf7; position:relative; margin:12px 0 4px; }
+  .meter > div { height:100%; width:0; background:var(--g); }
+  .meter > div.hot { background:var(--r); }
+  .meter::after { content:""; position:absolute; left:89%; top:-3px; bottom:-3px; border-left:1.5px dashed var(--line); }
+  #warn { font:700 13px ui-monospace, Menlo, monospace; min-height:1.5em; }
+  #warn.bad { color:var(--r); } #warn.ok { color:var(--g); }
+  .bar { height:4px; border:1px solid var(--line); margin-top:6px; }
+  .bar > div { height:100%; width:0; background:var(--ink); }
+  #status { font:13px ui-monospace, Menlo, monospace; color:var(--soft); min-height:1.4em; margin-top:10px; }
+  section.note { border-top:1.5px solid var(--line); margin-top:30px; padding-top:6px; font-size:14px; }
+  table { border-collapse:collapse; font:13px ui-monospace, Menlo, monospace; }
+  td,th { border:1px solid var(--line); padding:4px 8px; text-align:left; }
+  footer { margin-top:34px; border-top:1.5px solid var(--line); padding-top:10px; font:12px ui-monospace, Menlo, monospace; color:var(--soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  a { color:var(--ink); }
+  .prompt::before { content:">_ "; }
+  [hidden] { display:none !important; }
+  .err { color:var(--r); font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <h1>grabar · tiny-voca-latam</h1>
+      <div class="tag">ESTUDIO DE VOZ ABIERTO · FRASE POR FRASE · NADA SALE DE TU EQUIPO</div>
+    </div>
+  </header>
+
+  <div class="rule" id="rule">Ninguna voz se clona sin permiso de la persona.</div>
+
+  <!-- 1 · consentimiento -->
+  <section id="consentView">
+    <p class="lead">Presta tu voz para entrenar voces latinoamericanas abiertas. Grabas aquí, en tu navegador,
+      y al final descargas un archivo .zip que tú decides a quién entregar. Esta página no sube nada.</p>
+    <p class="en" lang="en">Open recording studio for tiny-voca-latam. You record here, in your browser, and download a zip at the end.
+      This page uploads nothing. Consent is required first.</p>
+
+    <form id="consentForm" autocomplete="off">
+      <label class="f" for="alias">Nombre o seudónimo · name or alias</label>
+      <input type="text" id="alias" maxlength="60" required placeholder="p. ej. Ana de Xela">
+
+      <label class="f">Acento · accent</label>
+      <div class="opts" id="accentOpts">
+        <label><input type="radio" name="accent" value="MX" required>México</label>
+        <label><input type="radio" name="accent" value="GT">Guatemala</label>
+        <label><input type="radio" name="accent" value="LATAM">otro país de Latinoamérica</label>
+      </div>
+      <input type="text" id="accentDetail" maxlength="80" placeholder="Región o país (opcional): p. ej. Oaxaca, Quetzaltenango, Honduras" style="margin-top:8px">
+
+      <label class="f">Voz · voice</label>
+      <div class="opts">
+        <label><input type="radio" name="gender" value="femenina" required>femenina</label>
+        <label><input type="radio" name="gender" value="masculina">masculina</label>
+        <label><input type="radio" name="gender" value="otra">otra / prefiero no decir</label>
+      </div>
+
+      <label class="f">Licencia de tus grabaciones · license</label>
+      <div class="opts">
+        <label><input type="radio" name="license" value="CC0-1.0" required>CC0 1.0 · dominio público</label>
+        <label><input type="radio" name="license" value="CC-BY-SA-4.0">CC BY-SA 4.0 · con crédito, compartir igual</label>
+      </div>
+
+      <div class="consent" id="consentText">
+        <strong>Consentimiento</strong>
+        <ol>
+          <li>Soy mayor de edad y la voz que voy a grabar es mía.</li>
+          <li>Autorizo que mis grabaciones y sus transcripciones se usen para entrenar y publicar modelos abiertos de texto a voz
+            (tiny-voca-latam y proyectos derivados), bajo la licencia que elegí arriba
+            (<span id="licName">—</span>).</li>
+          <li>Entiendo que un modelo entrenado con mi voz podrá producir habla parecida a la mía, y que, una vez publicado bajo una
+            licencia abierta, no se puede retirar de las copias que otras personas ya tengan.</li>
+          <li>Mi nombre o seudónimo y mi acento se guardan con las grabaciones; no se guarda correo, teléfono ni ubicación.</li>
+          <li>Nadie debe usar mi voz para hacerse pasar por mí, engañar o dañar a otras personas.</li>
+        </ol>
+      </div>
+      <label class="check"><input type="checkbox" id="agree" required>
+        <span>He leído y acepto. Doy mi permiso, de forma libre y explícita, para que se entrene una voz con mis grabaciones.</span></label>
+      <div class="row">
+        <button class="go" id="start" type="submit" disabled>Aceptar y empezar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2 · estudio -->
+  <section id="studioView" hidden>
+    <div id="meta"><span id="who"></span><span id="pos"></span></div>
+    <div id="sentence" aria-live="polite">…</div>
+    <div class="meter" title="nivel de entrada; la línea marca -1 dB"><div id="level"></div></div>
+    <div id="warn"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="go rec" id="recBtn">Grabar<kbd>espacio</kbd></button>
+      <button class="go ghost" id="playBtn" disabled>Escuchar<kbd>P</kbd></button>
+      <button class="go ghost" id="redoBtn" disabled>Repetir<kbd>R</kbd></button>
+      <button class="go" id="nextBtn">Siguiente<kbd>→</kbd></button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="go ghost" id="prevBtn">← Anterior</button>
+      <button class="go ghost" id="skipBtn">Saltar<kbd>S</kbd></button>
+      <button class="go ghost" id="exportBtn">Exportar .zip<kbd>E</kbd></button>
+    </div>
+    <div class="bar"><div id="progress"></div></div>
+    <div id="status"></div>
+
+    <section class="note">
+      <h2>Consejos</h2>
+      <p>Lugar callado, sin eco (un clóset con ropa funciona). Micrófono a un palmo de la boca, siempre a la misma distancia.
+        Lee con tu voz normal, como hablarías con un vecino. Si te equivocas, <b>Repetir</b>. Haz pausas cada 20 minutos y toma agua.</p>
+      <table>
+        <tr><th>tecla</th><th>acción</th></tr>
+        <tr><td>espacio</td><td>grabar / parar</td></tr>
+        <tr><td>P</td><td>escuchar la toma</td></tr>
+        <tr><td>R</td><td>repetir (borra la toma)</td></tr>
+        <tr><td>→ o Enter</td><td>siguiente</td></tr>
+        <tr><td>←</td><td>anterior</td></tr>
+        <tr><td>S</td><td>saltar esta frase</td></tr>
+        <tr><td>E</td><td>exportar .zip</td></tr>
+      </table>
+      <h2>Tus datos</h2>
+      <p>Las tomas se guardan solo en este navegador (IndexedDB) hasta que exportas. El .zip trae los WAV (48 kHz, mono, 16 bits),
+        <code>metadata.csv</code> (<code>file|text|speaker_id|accent|duration</code>) y <code>consent.json</code>.
+        Entrégalo tú, a quien tú decidas.</p>
+      <div class="row"><button class="go ghost" id="wipeBtn">Borrar todo de este navegador</button>
+        <button class="go ghost" id="changeBtn">Cambiar de persona</button></div>
+    </section>
+  </section>
+
+  <footer>
+    <span class="prompt">L:// Instituto Luterano Latinoamericano · #opensourceware</span>
+    <span><a href="../">laboratorio</a> · <a href="../../web/">demo de voz</a> ·
+      <a href="https://github.com/LutheranInstitute/tiny-voca-latam">código (GPL-3.0)</a> ·
+      <a href="./frases.txt">frases (CC0)</a></span>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const RATE = 48000;
+const APP = "tiny-voca-latam/lab/grabar 1.0";
+const RULE = "Ninguna voz se clona sin permiso de la persona.";
+const LICENSES = { "CC0-1.0": "CC0 1.0 Universal (dominio público)", "CC-BY-SA-4.0": "Creative Commons Atribución-CompartirIgual 4.0 Internacional" };
+
+// ---------- IndexedDB ----------
+let dbp = null;
+function db() {
+  if (!dbp) dbp = new Promise((ok, ko) => {
+    const r = indexedDB.open("tvl-grabar", 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore("takes", { keyPath: "key" }); r.result.createObjectStore("meta"); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+  return dbp;
+}
+async function tx(store, mode, fn) {
+  const d = await db();
+  return new Promise((ok, ko) => {
+    const t = d.transaction(store, mode), s = t.objectStore(store); let out;
+    Promise.resolve(fn(s)).then((v) => { out = v; });
+    t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error);
+  });
+}
+const req = (r) => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const metaGet = (k) => tx("meta", "readonly", (s) => req(s.get(k)));
+const metaSet = (k, v) => tx("meta", "readwrite", (s) => { s.put(v, k); });
+const takePut = (t) => tx("takes", "readwrite", (s) => { s.put(t); });
+const takeGet = (k) => tx("takes", "readonly", (s) => req(s.get(k)));
+const takeDel = (k) => tx("takes", "readwrite", (s) => { s.delete(k); });
+const takesAll = () => tx("takes", "readonly", (s) => req(s.getAll()));
+
+// ---------- state ----------
+const S = { consent: null, lines: [], idx: 0, recording: false, take: null, ctx: null, stream: null, node: null, chunks: [], peakHold: 0, audio: null };
+const keyOf = (i) => `${S.consent.speaker_id}:${String(i).padStart(5, "0")}`;
+
+function slug(s) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "voz";
+}
+function setStatus(t, p) { $("status").textContent = t; if (p != null) $("progress").style.width = `${Math.round(p * 100)}%`; }
+function warn(t, bad) { $("warn").textContent = t; $("warn").className = t ? (bad ? "bad" : "ok") : ""; }
+
+// ---------- consent ----------
+const form = $("consentForm");
+function consentReady() {
+  const f = new FormData(form);
+  $("licName").textContent = f.get("license") ? LICENSES[f.get("license")] : "—";
+  $("start").disabled = !($("alias").value.trim() && f.get("accent") && f.get("gender") && f.get("license") && $("agree").checked);
+}
+form.addEventListener("input", consentReady); form.addEventListener("change", consentReady);
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); consentReady(); if ($("start").disabled) return;
+  const f = new FormData(form), alias = $("alias").value.trim();
+  const rnd = [...crypto.getRandomValues(new Uint8Array(3))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const text = $("consentText").innerText.replace(/\s+\n/g, "\n").trim();
+  S.consent = {
+    schema: "tiny-voca-latam/consent/1", rule: RULE,
+    speaker_id: `${slug(alias)}-${rnd}`, alias, accent: f.get("accent"), accent_detail: $("accentDetail").value.trim(),
+    voice_gender: f.get("gender"), license: f.get("license"), license_name: LICENSES[f.get("license")],
+    attribution: f.get("license") === "CC-BY-SA-4.0" ? alias : null,
+    adult_and_own_voice: true, consent_given: true, consent_text_es: text,
+    consent_checkbox_es: $("agree").parentElement.innerText.trim(),
+    consented_at: new Date().toISOString(), app: APP, page: location.href.split("#")[0].split("?")[0],
+    prompts: "lab/grabar/frases.txt (Common Voice CC0-1.0 + L:// CC0-1.0)", sample_rate: RATE,
+  };
+  await metaSet("consent", S.consent); await metaSet("idx", 0);
+  await openStudio();
+});
+
+// ---------- prompts ----------
+async function loadLines() {
+  const r = await fetch("./frases.txt", { cache: "no-cache" });
+  if (!r.ok) throw new Error("no se pudo leer frases.txt");
+  S.lines = (await r.text()).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((l) => l.replace(/\|/g, " "));
+}
+
+async function openStudio() {
+  $("consentView").hidden = true; $("studioView").hidden = false;
+  $("who").textContent = `${S.consent.alias} · ${S.consent.speaker_id} · ${S.consent.accent} · ${S.consent.license}`;
+  if (!S.lines.length) await loadLines();
+  S.idx = Math.min((await metaGet("idx")) || 0, S.lines.length - 1);
+  await show();
+}
+
+async function show() {
+  stopPlayback();
+  $("sentence").textContent = S.lines[S.idx];
+  S.take = await takeGet(keyOf(S.idx));
+  $("playBtn").disabled = $("redoBtn").disabled = !S.take;
+  const n = (await takesAll()).filter((t) => t.speaker_id === S.consent.speaker_id).length;
+  $("pos").textContent = `frase ${S.idx + 1} de ${S.lines.length} · ${n} grabadas`;
+  setStatus(S.take ? `Toma guardada · ${S.take.duration.toFixed(2)} s` : "Lista para grabar. Espacio para empezar.", n / S.lines.length);
+  warn(S.take && S.take.warning ? S.take.warning : "", !!(S.take && S.take.warning));
+  await metaSet("idx", S.idx);
+}
+
+// ---------- audio capture (AudioWorklet, raw float PCM, no processing) ----------
+const WORKLET = `class Tap extends AudioWorkletProcessor {
+  process(inputs) { const ch = inputs[0] && inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; }
+}
+registerProcessor("tvl-tap", Tap);`;
+
+async function ensureMic() {
+  if (S.ctx) { if (S.ctx.state === "suspended") await S.ctx.resume(); return; }
+  S.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, sampleRate: RATE, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  try { S.ctx = new AudioContext({ sampleRate: RATE }); } catch { S.ctx = new AudioContext(); }
+  const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+  await S.ctx.audioWorklet.addModule(url);
+  const src = S.ctx.createMediaStreamSource(S.stream);
+  S.node = new AudioWorkletNode(S.ctx, "tvl-tap", { numberOfInputs: 1, numberOfOutputs: 0, channelCount: 1, channelCountMode: "explicit" });
+  S.node.port.onmessage = (e) => {
+    const x = e.data; let pk = 0;
+    for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > pk) pk = a; }
+    S.peakHold = Math.max(pk, S.peakHold * 0.92);
+    const db = 20 * Math.log10(S.peakHold + 1e-9), w = Math.max(0, Math.min(1, (db + 60) / 60));
+    $("level").style.width = `${w * 100}%`; $("level").className = pk >= 0.89 ? "hot" : "";
+    if (S.recording) S.chunks.push(x);
+  };
+  src.connect(S.node);
+}
+
+async function toggleRecord() {
+  if (S.recording) return stopRecord();
+  try { await ensureMic(); } catch (e) { warn(`No hay micrófono o no diste permiso: ${e.message || e}`, true); return; }
+  stopPlayback();
+  S.chunks = []; S.recording = true;
+  $("recBtn").classList.add("on"); $("recBtn").firstChild.textContent = "Parar"; warn("● grabando…", false);
+  setStatus("Grabando. Lee la frase y pulsa espacio al terminar.");
+}
+
+async function stopRecord() {
+  S.recording = false; $("recBtn").classList.remove("on"); $("recBtn").firstChild.textContent = "Grabar";
+  let n = 0; for (const c of S.chunks) n += c.length;
+  let x = new Float32Array(n); n = 0; for (const c of S.chunks) { x.set(c, n); n += c.length; }
+  if (S.ctx.sampleRate !== RATE) x = await resample(x, S.ctx.sampleRate, RATE);
+  const res = analyse(x);
+  if (res.silent) { warn("No se oyó nada (silencio). Revisa el micrófono y vuelve a grabar.", true); setStatus("Toma descartada."); return; }
+  const wav = encodeWav(res.audio, RATE);
+  const take = { key: keyOf(S.idx), speaker_id: S.consent.speaker_id, idx: S.idx, text: S.lines[S.idx], wav: new Blob([wav], { type: "audio/wav" }),
+                 crc: crc32(new Uint8Array(wav)), size: wav.byteLength, duration: res.audio.length / RATE, peak: res.peak,
+                 clipped: res.clipped, warning: res.warning, at: new Date().toISOString() };
+  await takePut(take); S.take = take;
+  $("playBtn").disabled = $("redoBtn").disabled = false;
+  warn(res.warning || `✓ ${take.duration.toFixed(2)} s · pico ${(20 * Math.log10(res.peak)).toFixed(1)} dB`, !!res.warning);
+  setStatus("Toma guardada. P para escuchar, → para seguir, R para repetir.");
+  const all = await takesAll(); $("pos").textContent = `frase ${S.idx + 1} de ${S.lines.length} · ${all.filter((t) => t.speaker_id === S.consent.speaker_id).length} grabadas`;
+}
+
+async function resample(x, from, to) {
+  const oc = new OfflineAudioContext(1, Math.ceil(x.length * to / from), to);
+  const b = oc.createBuffer(1, x.length, from); b.copyToChannel(x, 0);
+  const s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start();
+  return (await oc.startRendering()).getChannelData(0).slice(0);
+}
+
+// Silence trim (10 ms frames, adaptive threshold), clipping and level checks.
+function analyse(x) {
+  const F = RATE / 100, frames = Math.floor(x.length / F), rms = new Float32Array(frames);
+  let peak = 0, clip = 0;
+  for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > peak) peak = a; if (a >= 0.999) clip++; }
+  for (let f = 0; f < frames; f++) { let s = 0; for (let i = f * F; i < (f + 1) * F; i++) s += x[i] * x[i]; rms[f] = Math.sqrt(s / F); }
+  const sorted = Array.from(rms).sort((a, b) => a - b), floor = sorted[Math.floor(frames * 0.1)] || 0;
+  const thr = Math.max(0.006, floor * 4, (sorted[frames - 1] || 0) * 0.05);
+  let a = 0, b = frames - 1;
+  while (a < frames && rms[a] < thr) a++;
+  while (b > a && rms[b] < thr) b--;
+  if (!frames || a >= frames || peak < 0.003) return { silent: true };
+  const start = Math.max(0, (a - 15) * F), end = Math.min(x.length, (b + 1 + 25) * F);   // 150 ms before, 250 ms after
+  const audio = x.slice(start, end), dur = audio.length / RATE;
+  let warning = "";
+  if (clip > 3 || peak >= 0.999) warning = "⚠ Saturó (clipping): aléjate un poco del micrófono o baja la ganancia y repite.";
+  else if (peak < 0.05) warning = "⚠ Muy bajo: acércate al micrófono o sube la ganancia y repite.";
+  else if (dur < 0.6) warning = "⚠ Muy corto: ¿se leyó la frase completa?";
+  else if (dur > 20) warning = "⚠ Muy largo: revisa que no haya silencio o ruido de más.";
+  if (floor > 0.02) warning = (warning ? warning + " " : "") + "⚠ Hay ruido de fondo.";
+  return { silent: false, audio, peak, clipped: clip > 3, warning };
+}
+
+function encodeWav(x, rate) {
+  const buf = new ArrayBuffer(44 + x.length * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + x.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, x.length * 2, true);
+  for (let i = 0; i < x.length; i++) { const s = Math.max(-1, Math.min(1, x[i])); v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true); }
+  return buf;
+}
+
+// ---------- playback ----------
+function stopPlayback() { if (S.audio) { S.audio.pause(); URL.revokeObjectURL(S.audio.src); S.audio = null; } }
+function play() {
+  if (!S.take || S.recording) return; stopPlayback();
+  S.audio = new Audio(URL.createObjectURL(S.take.wav)); S.audio.play().catch(() => {});
+}
+async function redo() {
+  if (!S.take || S.recording) return; await takeDel(S.take.key); S.take = null; await show(); warn("Toma borrada. Graba de nuevo.", false);
+}
+async function go(d) { if (S.recording) await stopRecord(); S.idx = Math.max(0, Math.min(S.lines.length - 1, S.idx + d)); await show(); }
+
+// ---------- ZIP (stored, UTF-8 names, CRC-32) ----------
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zip(files) {   // files: [{name, data: Blob|Uint8Array, crc, size}]
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const name = enc.encode(f.name), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, dosT, true); h.setUint16(12, dosD, true); h.setUint32(14, f.crc, true); h.setUint32(18, f.size, true); h.setUint32(22, f.size, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h.buffer, name, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, dosT, true); c.setUint16(14, dosD, true); c.setUint32(16, f.crc, true); c.setUint32(20, f.size, true); c.setUint32(24, f.size, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(c.buffer, name);
+    off += 30 + name.length + f.size;
+  }
+  const cdSize = central.reduce((s, p) => s + (p.byteLength ?? p.length), 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e.buffer], { type: "application/zip" });
+}
+function textFile(name, s) { const u = new TextEncoder().encode(s); return { name, data: u, crc: crc32(u), size: u.length }; }
+
+async function exportZip() {
+  if (S.recording) await stopRecord();
+  const takes = (await takesAll()).filter((t) => t.speaker_id === S.consent.speaker_id).sort((a, b) => a.idx - b.idx);
+  if (!takes.length) { warn("Aún no hay tomas para exportar.", true); return; }
+  const id = S.consent.speaker_id, files = [], rows = ["file|text|speaker_id|accent|duration"];
+  for (const t of takes) {
+    const name = `wavs/${id}_${String(t.idx + 1).padStart(4, "0")}.wav`;
+    files.push({ name, data: t.wav, crc: t.crc, size: t.size });
+    rows.push([name, t.text.replace(/[|\n\r]/g, " "), id, S.consent.accent, t.duration.toFixed(3)].join("|"));
+  }
+  const total = takes.reduce((s, t) => s + t.duration, 0);
+  const consent = { ...S.consent, exported_at: new Date().toISOString(), takes: takes.length, total_seconds: +total.toFixed(2) };
+  files.unshift(textFile("metadata.csv", rows.join("\n") + "\n"), textFile("consent.json", JSON.stringify(consent, null, 2) + "\n"),
+                textFile("LEEME.txt", `tiny-voca-latam · grabaciones de ${S.consent.alias} (${id})\n${RULE}\nLicencia: ${S.consent.license_name}\n` +
+                  `WAV 48 kHz mono 16 bits · ${takes.length} tomas · ${(total / 60).toFixed(1)} min\nhttps://github.com/LutheranInstitute/tiny-voca-latam/tree/main/lab\n`));
+  const blob = zip(files), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `tiny-voca-latam_${id}_${takes.length}.zip`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  setStatus(`Exportado: ${takes.length} tomas, ${(total / 60).toFixed(1)} min, ${(blob.size / 1e6).toFixed(1)} MB.`);
+}
+
+// ---------- wiring ----------
+$("recBtn").onclick = toggleRecord; $("playBtn").onclick = play; $("redoBtn").onclick = redo;
+$("nextBtn").onclick = () => go(1); $("prevBtn").onclick = () => go(-1); $("skipBtn").onclick = () => go(1); $("exportBtn").onclick = exportZip;
+$("wipeBtn").onclick = async () => {
+  if (!confirm("¿Borrar todas las tomas y el consentimiento guardados en este navegador? Exporta antes si quieres conservarlos.")) return;
+  stopPlayback(); await tx("takes", "readwrite", (s) => { s.clear(); }); await tx("meta", "readwrite", (s) => { s.clear(); }); location.reload();
+};
+$("changeBtn").onclick = async () => { await metaSet("consent", null); location.reload(); };
+document.addEventListener("keydown", (e) => {
+  if ($("studioView").hidden || e.target.closest("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); toggleRecord(); }
+  else if (k === "p" || k === "P") play();
+  else if (k === "r" || k === "R") redo();
+  else if (k === "ArrowRight" || k === "Enter") { e.preventDefault(); go(1); }
+  else if (k === "ArrowLeft") go(-1);
+  else if (k === "s" || k === "S") go(1);
+  else if (k === "e" || k === "E") exportZip();
+});
+
+(async () => {
+  try {
+    const c = await metaGet("consent");
+    if (c && c.consent_given) { S.consent = c; await openStudio(); }
+  } catch (e) { warn(`Este navegador no permite guardar datos locales (IndexedDB): ${e.message || e}`, true); }
+  consentReady();
+})();
+</script>
+</body>
+</html>

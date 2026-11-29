@@ -1,0 +1,1657 @@
+# tiny-voca-latam · lab/grabar/frases.txt · una frase por línea; las líneas con # se ignoran.
+# Parte A (1-1500): Mozilla Common Voice, server/data/es/sentence-collector.txt, CC0-1.0,
+#   github.com/common-voice/common-voice @ 5bdee4fa8574b393d1dfea48846e945daf63fe61 (blob 9c73204).
+#   Filtradas: 4-15 palabras, sin cifras ni comillas, sin vosotros, sin fonemas fuera del inventario es-419;
+#   equilibradas por longitud y cobertura de fonemas con lab/grabar/frases.py (semilla fija).
+# Parte B (147): preguntas y exclamaciones con ¿¡ y vocabulario mesoamericano,
+#   escritas para tiny-voca-latam por L:// Instituto Luterano Latinoamericano, CC0-1.0 (dominio público);
+#   también en lab/grabar/frases-propias.txt.
+# --- A · Common Voice (CC0-1.0) ---
+Tengo el estómago revuelto.
+Fuera está lloviendo mucho.
+Iremos juntos hacia Lleida.
+Abogado joven, pleito perdido.
+Gamboa, yo voy primero.
+Nueve, ocho, siete, seis...
+Córcholis, mejor me afeito.
+Nunca comprendí tu aptitud.
+El autobús tarda mucho.
+¿Dónde has espigado hoy?
+No hay enemigo pequeño.
+¿Podrá salir de Reus?
+Ya voy, ya voy.
+¿Cuando llegará el otoño?
+Javier Milei es economista.
+Tengo una mejor idea.
+Hombre refranero, hombre puñetero.
+Lo prometido es deuda.
+Barriga llena, corazón contento.
+Roger siempre llega tarde.
+Aquí hay gato encerrado.
+Toda precaución es poca.
+Este ataque pretende justificarse.
+Oye, hola, pequeño amigo.
+Progresaremos mediante su influencia.
+España tiene mucho encanto.
+Fue, pienso, un gran éxito.
+Reunión de personal, chicos. Vamos.
+Sin sufrimiento no hay recompensa.
+Julia, muchas gracias por ayudarme.
+Ya tengo compañero de mudanza.
+La Marina juega al bingo.
+Tenía montado un buen chiringuito.
+Pedro era un bailarín profesional.
+Mañana hay huelga de trenes.
+Tengo más sueño que hambre.
+Prefiero el revuelto de gambas.
+Neus rechazó todos los honores.
+No soy recatada, sino prudente.
+Vamos a reunir el ganado.
+Entonces yo los tengo también.
+Este campo se denomina criptografía.
+Sin dolor no hay recompensa.
+No hay victoria sin sufrimiento.
+Julia, vamos. Gamboa, por favor.
+Las opciones de fracasar aumentaban.
+¿Dónde has guardado el peine?
+Gallina vieja hace buen caldo.
+Buen trabajo, compañeros. Buen trabajo.
+Vísteme despacio, que tengo prisa.
+Y José estaba en Egipto.
+Esto le costará cincuenta euros.
+Hay más días que longanizas.
+¿De Lleida dices que es?
+El hambre agudiza el ingenio.
+Amor grande, vence mil dificultades.
+Millones de euros, hemos perdido.
+Esto, traducido al lenguaje común.
+Segundas partes nunca fueron buenas.
+Tengo devoción por las ciruelas.
+Quien siembra vientos recoge tempestades.
+Mucho miedo y poca vergüenza.
+Pienso que solo soy molesto.
+Cesar es un muchacho saudí.
+¿Qué tienen de menú hoy?
+¿Los sindicatos han ganado afiliados?
+Hoy no me puedo levantar.
+Ninguna llamada de atención aparece.
+A rey muerto, rey puesto.
+Bajo los árboles, barriendo aromas.
+Recuérdame que te llame mañana.
+Ese profundo argumento se tambalea.
+Que sueñes con los angelitos.
+Estoy cansado de tantas pantallas.
+Quien mucho habla, mucho yerra.
+Hay más refranes que panes.
+Voy a lavar los platos.
+Mientras los legisladores siguen asfixiándose.
+Más grandes y fuertes también.
+Corría más que un galgo.
+Iremos a Lourdes con autocar.
+Demasiados cocineros arruinan el puchero.
+Lo siento, pensé que ibais...
+Mi siervo Moisés es muerto.
+Cuantos más seamos, más reiremos.
+La música de Bach relaja.
+Donde hay confianza, da asco.
+Nos gustaría un congreso anual.
+Julia, ya has hecho bastante.
+No tengo dudas de ello.
+Discúlpenme, señoras. Ahora mismo vuelvo.
+Bravo, pienso que será suficiente.
+El miedo guarda la viña.
+Sábado comienza la Fiesta Mayor.
+El cámara recibió un puñetazo.
+No tengo nada de hambre.
+Voy a sacarte de aquí.
+Quien nace lechón, muere gorrino.
+Los ciudadanos también tenían derechos.
+Al rey Darío toda paz.
+Ainhoa se merece ser feliz.
+Voy a sacarte de ahí.
+Nunca escuchas. Siempre haces igual.
+Para presumir hay que sufrir.
+Siendo varias las personas declaradas investigadas.
+Fue, creo yo, un gran éxito.
+Te recomiendo un parche de hierbas.
+Aceite abundante, buen año por delante.
+Porque yo soy tu amigo fiel.
+Uh, tenemos una reunión, gente. Vamos.
+Aceptamos pulpo como animal de compañía.
+¿De verdad que Paula tiene piojos?
+Hoy hay fiesta en el barrio.
+Los sistemas criptográficos fuertes correctamente aplicados.
+Llegar y besar, suerte es singular.
+Esta pizza hace muy buena pinta.
+Los disturbios fueron localizados aunque intensos.
+Va tirando haciendo apaños y chapuzas.
+Convoca una reunión y ponte alegre.
+Centauros indomables descienden a los llanos.
+Se trabaja mejor en grupos pequeños.
+A continuación les muestro algunas capturas.
+Martes iremos a un buen restaurante.
+Perro viejo, no aprende trucos nuevos.
+Gran Bretaña es la pérfida Albión.
+Hay gente para todos los gustos.
+La fundación requiere una gestión cuidadosa.
+Raquel lleva una blusa de nailon.
+Dios escribe recto con renglones torcidos.
+La autoridad local. Ya era hora.
+Hoy no se fía, mañana sí.
+Le habían engatusado bien, pobre niño.
+Pan bien ganado, sabe a gloria.
+Agua y luna, tiempo de aceitunas.
+Hace nueve años de aquella noche.
+No, fue un accidente, chicos. Vamos.
+La prolijidad suele engendrar el fastidio.
+Y ellos respondieron: Jehová te bendiga.
+En serio, sígueme, tengo una corazonada.
+El que siembra vientos recoge tempestades.
+Aterrizaje forzoso en un extraño planeta.
+A media conferencia ya pesaba higos.
+Mas ninguno de ellos te querrá.
+De repente escuchamos un ruido enorme.
+La fortuna sonríe a los audaces.
+Hecha la ley, hecha la trampa.
+Vilma, Vilma... hay que encontrar corriente.
+Estamos construyendo una plataforma de lanzamiento.
+Anoche tuve un sueño muy extraño.
+Amigo de muchos, amigo de ninguno.
+Regalamos otra información por pura ignorancia.
+Hay que procurar preservar nuestra identidad.
+Ella es fuerte como una montaña.
+Sobre estas palabras, aunque con variaciones.
+Una figura emergente nos eclipsará enseguida.
+¿A qué hora es la reunión?
+¡Qué lluvia ni qué niño muerto!
+Cuando el río suena agua lleva.
+Ni el aire podremos respirar gratis.
+Deja el abrigo en el perchero.
+Todos los cambios se han guardado.
+Hay que ponerlas en el remojo.
+Bueno... No me gustan los enfrentamientos.
+Seis, cinco, cuatro, tres, dos, uno.
+Apoyan los monopolios obstaculizando la competencia.
+El que tiene padrino, se bautiza.
+Acaban de llegar Carla y Virginia.
+Estamos obteniendo las varas de ignición.
+Tengo un poco de insomnio, creo.
+Creía haberle dicho que recogiese esto.
+Cuando puedas, gira a la derecha.
+Trabajo de común, trabajo de ningún.
+La jungla es un lugar peligroso.
+Cuando haya unos cientos de miles.
+Hay una serpiente en mi bota.
+Su sueño era regentar una taberna.
+Dentro de cien años, todos calvos.
+Prohíben compartir e intercambiar código financiado.
+El mejor maestro echa un borrón.
+Así que te acostumbrarás a oirme.
+Es el rey de las excusas.
+La alegría rejuvenece; la tristeza envejece.
+Dime el significado de esta palabra.
+El que mucho duerme poco vive.
+¡Guíame hasta el centro George Pompidou!
+¡No hay niños en la plaza!
+A río revuelto, ganancia de pescadores.
+Los taxistas mantienen la huelga indefinida.
+Gato con guantes no atrapa ratones.
+Ya no estoy para estos trotes.
+Alguien vendrá que bueno te hará.
+Eres un hombrecillo triste y extraño.
+Sobre gustos no hay nada escrito.
+Nueve de cada diez lo recomiendan.
+Esa cueva está llena de murciélagos.
+Trabajaba para un mandamás del gobierno.
+Lo que tenga que ser, será.
+La Navidad es una fiesta religiosa.
+¡Me han mangado la tableta digital!
+No llego a comprenderlo. Cerdo inculto.
+Quién soy y qué hago aquí...
+Bien, me alejaré. Eso es. gracias.
+El hambre no atiende a razones.
+Adonde va la gente, va Vicente.
+Días de mucho, vísperas de nada.
+Miguel Ángel era un artista integral.
+¡Qué dolor de cabeza que tengo!
+Y es el único que tengo.
+Reserva plazas de parking por Internet.
+Gato que duerme no caza ratones.
+Gato con guantes, no caza ratones.
+Manténgase detrás de la línea divisoria.
+Bastián tiene una resaca acojonante, pobre.
+Lo que hay en esos regalos.
+Hace muchos años que nos conocemos.
+Eran amigos con derecho a roce.
+El objetivo ha sido intercambiar conocimientos.
+Buen trabajo, amigos. Así se hace.
+Julia, borrarlo supone que nunca encontremos.
+Es un descendiente de los invasores.
+Este año le habrán echado antes.
+No hay edad para el amor.
+Y ahora, vacía esa caja fuerte.
+Ainhoa Montero. se lo damos luego.
+Vilma, puedes, claro que puedes confiar.
+Si tenemos diciembres cuajados de luceros.
+No hay nada como el hogar.
+Donde hay patrón no manda marinero.
+Los años no pasan en balde.
+Dos cabezas piensan mejor que una.
+En Tarragona no tienen Vibria, creo.
+Burro grande, ande o no ande.
+Hay canciones que nunca se olvidarán.
+Han alquilado un apartamento en Figueres.
+El hábito no hace al monje.
+La magia no me gusta mucho.
+Cleopatra está jugando con la cuerda.
+Está más fresco que una lechuga.
+Los niños optan por el juego psicomotor.
+Produzcan las aguas reptil de ánima viviente.
+Tails recomienda descargar el fichero desde Firefox.
+Cuando dos pleitean un tercero se aprovecha.
+Hoy tengo que ir a una boda.
+No esperan nada bueno de la reunión.
+Escuchad. Hay un juguete bueno ahí abajo.
+Respondió en voz baja: duerme pequeña, duerme.
+La culpa fue del autocorrector de ventanas.
+Envía un bocadillo de mortadela con aceitunas.
+No hay ningún dato que lo confirme.
+Esta acera no está adaptada para cochecitos.
+Y estoy haciendo lo mejor que puedo.
+La fórmula uno llega hoy a Abudabí.
+Oye, oigan. Nadie va a ser reemplazado.
+Ninguna lectura si el aire es respirable.
+Con virtud y bondad se adquiere autoridad.
+Por una batalla, se perdió el Reino.
+Gente haciendo cola para comprar un iPhone.
+Tenía un concepto negativo de sí mismo.
+Aunque parezca una propuesta recurrente y manida.
+Lo que ya está resultando demasiado frecuente.
+En su definición venía inscrita dicha complejidad.
+Consejos vendo que para mí no tengo.
+A lo pasado, no hay consejo ninguno.
+Estoy contento por esta oportunidad de desprestigiar.
+La próxima sardana será obligada de flautín.
+Gerardo está enganchado a Juego de tronos.
+Pan para hoy y hambre para mañana.
+Con la barriga vacía, ninguno muestra alegría.
+Nadie sabe lo que tengo que aguantar.
+Hoy no se fía y mañana tampoco.
+Las princesas Disney no llevan nunca corona.
+Vamos a ver un Hong Kong diferente.
+Cuatrocientos comercios españoles tendrán que rendir cuentas.
+Para combatir el frío, hay que abrigarse.
+Los autores tienen derechos sobre sus obras.
+Los ayuntamientos del Garraf no tienen moqueta.
+Es joven, pero ya tiene mucha experiencia.
+Ainhoa se acaba de marchar, la enfermedad...
+Por un clavo, se perdió un reino.
+El ojo del amo engorda al caballo.
+Vamos, vamos. Los juguetes más pequeños delante.
+Veo menos que un gato de escayola.
+Ponme doscientos cincuenta gramos de jamón dulce.
+El servicio del restaurante era bastante bueno.
+Cuando era pequeño no teníamos teléfonos móviles.
+Te refrescarás con un Aquarius de naranja.
+Con mucha hambre no hay pan duro.
+Hay que sumar también el despropósito existente.
+Y ella le respondió: Ve, hija mía.
+Que no tenga que repetírtelo dos veces.
+Esta interfaz tiene un diseño muy intuitivo.
+Es una perspectiva ingeniosa y singularmente británica.
+Vamos, en marcha. Arreando, que es gerundio.
+A buen hambre no hay pan duro.
+Hoy vamos a la discoteca de enfrente.
+Era un hijo de la Gran Bretaña.
+Me gusta el menú de este restaurante.
+Los camellos se han ganado un descanso.
+Dicen que la experiencia es un grado.
+Hoy por ti y mañana por mí.
+Lleva unos pantalones muy ajustados, este chico.
+El Espanyol es un club de fútbol.
+Hoy por ti, y mañana por mi.
+La resaca del día siguiente fue enorme.
+El gato escaldado, del agua fría huye.
+La pluma es la lengua del alma.
+Los turistas usan apps de realidad aumentada.
+No conviene forjarse visiones románticas o idealizadas.
+Bueno, he de seguir reparando mi nave.
+Estoy aquí. Esta vez elijo las rojas.
+Afortunado en el juego, desgraciado en amores.
+No almacenan ningún tipo de información personal.
+Pau y María iban de la mano.
+Ande yo caliente y ríase la gente.
+Desgraciado en el juego, afortunado en amores.
+Salir de Guatemala y entrar en Guatepeor.
+Ya has tomado bastante té por hoy.
+Otro ejemplo significativo de su desmesurado interés.
+Cada hombre cuerdo lleva un loco dentro.
+Bueno, debo regresar a reparar mi nave.
+Tienes razón, sólo estoy un poco deprimido.
+La flor estremecida, mortal el viento hallando.
+La curiosidad de tu hijo es inconveniente.
+Este sindiós no hay quien lo aguante.
+Siempre hay un roto para un descosido.
+Estoy buscando el caracol que has perdido.
+Eso y nada, pariente del tío ninguno.
+No hay que fiarse de las apariencias.
+No se puede chiflar y beber agua.
+Los niños podían andar por allí libremente.
+Hay que controlar nuestros instrumentos de creación.
+Del dicho al hecho hay mucho trecho.
+Menudo desorden, está todo manga por hombro.
+Para cifrar algo necesitas la llave correcta.
+Estoy totalmente de acuerdo con la iniciativa.
+No importa cuánto hayamos jugado con él.
+Al balcón abierto frente a las montañas.
+¡En la cabeza no, que estoy estudiando!
+Los servicios digitales que ofrecen nuestras administraciones.
+Ya te lo he dicho tropecientas veces.
+Al enemigo que huye, puente de plata.
+El incendio redujo varias casas a cenizas.
+Allá donde fueres, haz lo que vieres.
+Si este año llueve, será un milagro.
+Iba mirando el paisaje y he tropezado.
+¿Quieres decir que el aire acondicionado funciona?
+Misión cumplida. Buen trabajo. Volvemos a casa.
+¡Qué pérdida de interés tan grande, Manolo!
+Hoy me toca ir a la radio.
+Quitada la causa se quita el pecado.
+A continuación muestro algunos volcados de pantalla.
+Agua corriente no mata a la gente.
+Portan los chalecos amarillos de alta visibilidad.
+La virgen sus cabellos arranca en agonía.
+Amigo de uno, y enemigo de ninguno.
+Ahora, gracias todos por su amable bienvenida.
+Criaban caballos a las afueras de Ribes.
+Gatos y niños siempre dicen: mío, mío.
+La música estridente me alegra las mañanas.
+De airado a loco va muy poco.
+No hay mejor maestra que el hambre.
+La jornada de hoy ha sido tranquila.
+En relación con los suculentos acuerdos extrajudiciales.
+Esta semana estoy de un humor insuperable.
+Hay vigilancia. Necesitamos un modo de entrar.
+Se puso más contento que unas castañuelas.
+Sólo estoy a dos cajas de aquí.
+Fue un flechazo. Amor a primera vista.
+En casa del herrero, cuchillo de palo.
+Lo poco agrada y lo mucho enfada.
+Viene el nirvana. El portal místico aguarda.
+Tenemos que ser más exigentes como usuarias.
+Hay algo que nadie te explicará nunca.
+Animales que vienen con una fiebre extraña.
+Se notaba la felicidad en el ambiente.
+Al final el sospechoso, era el mayordomo.
+Tiene más chismes que una navaja suiza.
+Aborto es la interrupción de un embarazo.
+Cuando la ruta se vea difícil delante.
+La nueva publicación tiene una redacción infecta.
+Estaban contentos con los resultados del proyecto.
+No hay nada nuevo bajo el sol.
+Un candidato demasiado joven no nos conviene.
+Una pantalla de marca buena nunca falla.
+Al cable guía. Material de ignición preparado.
+Los valencianos hacen girar la campana entera.
+Todo depende de la decisión del juez.
+¡Todo era un paisaje pintado en cristal!
+Hoy le toca pasarse la tarde sola.
+En el zoo hay un tigre blanco.
+Estoy sola en casa con mi hermana.
+Más allá de la luna hay estrellas.
+El golpe me ha despertado del hipersueño.
+Pues hasta mañana entonces. Id con cuidado.
+Gota a gota, se llena la bota.
+¿Has puesto el pescado en el congelador?
+Todos los papeles de envolver están arrugados.
+Mantener fuera del alcance de los niños.
+Ir contracorriente no es de hombre prudente.
+Alfredo Espino nació en Ahuachapán en enero.
+De hecho, mis mejores amigos lo son.
+Esta mañana recorrí los alrededores para inspeccionarlos.
+Se complementan con la Constitución del proyecto.
+A mi me gustan mucho los perros.
+Al buen pagador no le duelen prendas.
+Era un chico muy majo, siempre saludaba.
+Haz un esfuerzo por no llorar, ¡Olga!
+Suelen culpabilizar al superviviente de la agresión.
+Abrir el archivo de texto y corregirlo.
+Incluye una subestación de catorcemil metros cuadrados.
+¡Hay que ver cómo está el patio!
+Se pegó una chufa con el coche.
+Esto ya se pasa de castaño oscuro.
+Ha sido un año difícil para nosotros.
+Cambia más de opinión que de chaqueta.
+Anunció la boda a bombo y platillo.
+Me gustas con este slip tan reluciente.
+Dediqué la mañana a limpiar los cristales.
+A carne de lobo, diente de perro.
+Mis abuelos se conocieron yendo a cosechar uvas.
+Tenía un yerno informático y una joven ingeniera.
+Si compras las entradas anticipadas ahorras seis euros.
+No estoy interesado en escuchar ningún otro argumento.
+Ya te puedes ir marchando con viento fresco.
+Hay muchos medios de transporte: el autobús, metro...
+El viaje se iba a realizar en septiembre.
+El primer coche que tuve fue un seiscientos.
+Con nieve en enero, no hay año austero.
+No hay que echarle más leña al fuego.
+¡Las otras radios son mucho más resistentes, Pau!
+Alberto debe a los Fugger treinta mil ducados.
+Mañana me examino y estoy hecho un flan.
+Ya han sido refutados por su heroica resistencia.
+Trabajas menos que la chaqueta de un guardia.
+Del dicho al hecho hay un gran trecho.
+La lengua larga es señal de mano escasa.
+En la radio han dicho que mañana lloverá.
+Las mejores esencias se guardan en frascos pequeños.
+Estos métodos verifican de manera automática la descarga.
+Desdeña a sus mayores por ser demasiados viejos.
+No hay mal que por bien no venga.
+Programamos un viaje diferente, fuera del turismo masificado.
+Tu hija me ha pedido amistad en Facebook.
+Necesitamos un lenguaje que condense todo ese discurso.
+Mejor un mal acuerdo que un buen pleito.
+Esta película es apta para todos los públicos.
+Guadiaro aguarda el nombramiento de un nuevo obispo.
+Adiós, amigos míos. Voy a un lugar mejor.
+Con buena gente, trataré yo; con gentuza, no.
+Observando ambos grupos es fácil llegar a conclusiones.
+Hay chocolate en la nevera y también turrón.
+Sin duda Alfredo Espino es un poeta cautivador.
+Hoy que no llevo paraguas seguro que llueve.
+Mejor no menear el arroz aunque se pegue.
+Adiós, mis amigos. Voy a un sitio mejor.
+Hay que implementar mesas individuales también para zurdos.
+Está hecho un pitagorín, no ha suspendido ninguna.
+Destruir es fácil, construir lleva mucho más tiempo.
+Era un chico muy apuesto, un tiarrón, vaya.
+Parece que he sido aceptado en su cultura.
+A través de las montañas llegaremos a Francia.
+Me voy al bar a remojarme por dentro.
+¿A qué hora llega esta tarde tu autobús?
+Hay mucha más gente implicada en este caso.
+Este resfriado es por culpa del aire acondicionado.
+¡Chitón! No hables más que hay ropa tendida.
+El intercambio descubre la música a mucha gente.
+La lingüística es una materia hecha de palabras.
+Estoy pez en mates, seguro que me suspenden.
+Pienso que has tomado suficiente té por hoy.
+La pobredumbre de nuestros representantes es nuestro reflejo.
+Otro cortijo de fachada espectacular y centenario también.
+La verdad como el aceite, quedan encima siempre.
+Después de más de dos años de desarrollo.
+Perdió los estribos y le arreó un guantazo.
+No pienso cargar yo solo con el mochuelo.
+Pedro no tiene un Porsche sino un Audi.
+Este año Hacienda me va a crujir vivo.
+Con este calor estoy sudando como un pollo.
+El ser humano es en gran parte agua.
+La manifestación ha llegado hasta la calle Fuencarral.
+A qué buscar la dicha por suelos extranjeros.
+El camión de logística distribuye los productos rápidamente.
+Hoy es el cumpleaños de mi hermana pequeña.
+Cuando el gato no está, los ratones bailan.
+Te lo daré cuando se congele el infierno.
+Cuando llegamos a la isla, alquilaremos un coche.
+Al final perdió pero vendió caro su pellejo.
+Se le consideraba el rey de los piratas.
+Estupendo. ¿Un juego de cartas te parece bien?
+Deberías comer más fruta porque tienen muchos nutrientes.
+Ni primavera sin golondrina, ni despensa sin harina.
+Los taxistas quieren hacer huelga durante el congreso.
+No llores, mañana haremos la suscripción a Netflix.
+Cierra la puerta que hay corriente de aire.
+Tails tiene herramientas que te facilitan la clonación.
+Ahora de repente me ocurren algunas cosas extrañas.
+La ternera de Mollerussa tiene un gustito especial.
+El baile de tarde comienza a las ocho.
+Dicha información será enviada a todos los servidores.
+Mi prima tiene una granja en el pueblo.
+Recuerda, sólo estoy a unos bloques de aquí.
+Oh, sí de Cartagena la abnegación es mucha.
+Producir imágenes fuera de los sistemas de intercambio.
+Pendiente una conversación, quizá algo más por hablar.
+A quien mucho miente, le huye la gente.
+Lllamaron a la policía porque hacían mucho ruido.
+Ajo, cebolla y limón y déjate de inyección.
+De todo hay en la viña del Señor.
+Algunas de las voces fantasmales registradas entonan canciones.
+Este año haremos un viaje por los trópicos.
+De hecho, la propiedad intelectual es una ficción.
+Es un asunto que no tiene ninguna trascendencia.
+Mañana cortan el agua de ocho a doce.
+No hay lugar para polémicas en la familia.
+No me digas lo que tengo que hacer.
+Camarón que duerme se lo lleva la corriente.
+No hay mejor herencia que trabajo y diligencia.
+Según las nuevas informaciones dadas a la prensa.
+Cada vez hay menos gente que compre lotería.
+Hay que controlar el fluir de los acontecimientos.
+Fue muy fácil. Llegar y besar el santo.
+Por un mal chiste un buen amigo perdiste.
+Quería darte las gracias por salvar mi rebaño.
+El que hizo la ley hizo la trampa.
+Hace años que ya está muerta y enterrada.
+Estaba roque, durmiendo entre los brazos de Morfeo.
+Señores y señoras, bienvenidos a está nueva aventura.
+El juego que practicaremos tiene un componente didáctico.
+Ganó el trofeo de la competición de verano.
+El amigo, lo escojo yo, el pariente, no.
+Pedro viajaba a Suecia día sí, día también.
+Va, que nos zampa un bocadillo de salchichas.
+Baile que en burla empieza, acaba en boda.
+Sólo recuerda lo que tu viejo amigo dijo.
+Recuerda lo que tu viejo amigo te dijo.
+Este fenómeno supone un beneficio para muchos músicos.
+La depuradora ha sido declarada de interés autonómico.
+Mucho más a nosotras que no somos tangibles.
+La gente de esta generación está muy confundida.
+La política tiene mucho de escenografía y teatro.
+No hay mejor lotería que una buena economía.
+Voy a cocinar en mi impresora tres de.
+La Luna viene con nosotros, grande, redonda, pura.
+Es nuestra indiana musa que, desde su cabaña.
+Agua que no has de beber, déjala correr.
+Es respirable. No veo indicios de vida inteligente.
+Es un genio, pero también es un pesado.
+¡Qué no me líes! Estamos hablando del domingo.
+¡Yo quiero palomitas y una botella de agua!
+La playa me gusta más que la montaña.
+Hay que tener amigos hasta en el infierno.
+De fuera vendrá quien de casa te echará.
+Cuando hay buen entendedor con pocas palabras bastan.
+¿Viste el amanecer en este pueblo entre montañas?
+El que con vino cena, con agua desayuna.
+El objetivo ha sido intercambiar vivencias y percepciones.
+Las lluvias torrenciales son propias de nuestro clima.
+A beberse las lágrimas que llora la montaña.
+Estaban vigilantes, ojo avizor y oído al parche.
+El cómico estuvo sembrado y se rieron mucho.
+Abre la vitrina y coge la figura indicada.
+El que juega con fuego siempre sale quemado.
+Donde no hay cabeza, todo se vuelven patas.
+Bueno, no sabia que debíamos tener uno ya.
+Desecar el río está provocando daños, quizás irreparables.
+La plataforma fue creada el cuatro de Noviembre.
+Muchos son los llamados y pocos los elegidos.
+Cuando una puerta se cierra, ciento se abren.
+Muchos son los llamados y pocos los escogidos.
+Me la refanfinfla lo que piensen de mí.
+Mayab, nombre original de Yucatán en idioma maya.
+Cinco minutos de despedida, dijimos todo cuanto callamos.
+¿Salmorejo con o sin pan migado? Gran pregunta.
+Es imposible aparcar en el centro de Calafell.
+Los pasacalles recorren la ciudad en ruidosa algarabía.
+Recuerde que en el planeta existen extrañas criaturas.
+El perro es el mejor amigo del hombre.
+La plataforma se creó el cuatro de Noviembre.
+¿Ustedes son aquellos chicos tan alegres y divertidos?
+Ponen en peligro la seguridad de nuestra infraestructura.
+Tenía más peligro que un carro de bombas.
+No se puede ser más tonto ni queriendo.
+Estos aparcamientos, varios de ellos de enormes dimensiones.
+He perdido el mando de la play cuatro.
+No hay que buscarle tres pies al gato.
+Un buen soldado jamás abandona a sus hombres.
+Ten cuidado con las escaleras, están recién fregadas.
+Echar por el atajo no siempre ahorra trabajo.
+A un burro le hacían alcalde, y lloraba.
+Caminemos pisando las sendas de nuestra inmensa felicidad.
+Que montón de cosas hay en esta página.
+Menosprecia a sus mayores por ser demasiados viejos.
+La modificación de la obligación de servicio público.
+Esta foto es del año de la Carracuca.
+El zumbido final y último antecesor del silencio.
+Estoy un poco de deprimido, eso es todo.
+No hay mayor desprecio que no hacer aprecio.
+La violencia machista que se produce en internet.
+Mi suegra no me traga, le caigo gordo.
+Solo tres provincias mejoran los porcentajes de conformidad.
+Tesón fue lo que nos enseñaron nuestros antepasados.
+Si la envidia fuera sarna, cuantos sarnosos habría.
+Ese debería ser el fruto de dicho debate.
+Quiero resolver este problema por la industria grabadora.
+Feminista es una persona con una fuerte lucha.
+Exactamente quién soy y para qué estoy aquí.
+No basta con ser bueno, sino también parecerlo.
+Un bitrate alto produce mayor calidad de sonido.
+Le haré una oferta que no podrá rechazar.
+El impacto me debió despertar de mi hipersueño.
+Sonríes, escapando entre mis dedos, como el viento.
+En toda negociación hay un toma y daca.
+Baila y bebe, que la vida es breve.
+Del amor al odio, solo hay un paso.
+El aire más fresco, más límpido, y todo.
+La fiesta se alargó bien entrada la noche.
+En España existen actualmente más de cincuentamil construcciones.
+Dígale muchas gracias, que se las agradezco muchísimo.
+A pesar de que esas señales indudablemente privadas.
+Manteniéndose una afluencia lenta pero constante de colonos.
+Mar se compró una Rumba para el apartamento.
+Me huele a chamusquina. Seguro que tiene truco.
+Hacia un sueño que termina antes de tiempo.
+Echad en el río todo hijo que naciere.
+El nuevo coche eléctrico no se oye nada.
+Fue suave, limpio, honesto, sin tacto e inconsistente.
+Se tienen en remojo desde la noche anterior.
+Levanta, ya son las diez de la mañana.
+Todo el mundo habla de dignidad, estos días.
+Quien juega con fuego se quema los dedos.
+Montó un pollo porque tardaban mucho en servirle.
+A pesar de la magnitud de este trazado.
+La convocatoria electoral los sorprendió haciendo el amor.
+Dale leña al mono que es de goma.
+Quien con niños se acuesta, meado se levanta.
+Y murieron también los dos, Mahalón y Chelión.
+Estamos muy contentos con nuestro médico de familia.
+En aquellos casos donde se puedan mandar correos.
+Los pájaros migratorios revoloteaban en el cielo azul.
+Su sensibilidad capta el paisaje y el ambiente salvadoreño.
+En septiembre iremos a cosechar por José de Carro.
+En un receso, el presidente habla con Yasmina, interrogándola.
+Un dibujo autografiado por Dalí puede valer muchos euros.
+Los tiempos cambian y hay que adaptarse o morir.
+El perro había sido adoptado y era muy bueno.
+No soy un guardián espacial. Sólo soy un juguete.
+Braulio es igualmente responsable al limitarse a tibias declaraciones.
+En aquella casa la educación brillaba por su ausencia.
+El encuentro fue muy interesante y causó mucha expectación.
+Se fue hace horas, ya puedes echarle un galgo.
+En el año mil seiscientos ochenta no había coches.
+Hemos alterado las capturas y edición de este reportaje.
+El firmamento esculpió un bello paisaje de flores blancas.
+Hay que trabajar duro, arremangarse y doblar el lomo.
+La reunión de concienciación sobre la corrosión del plástico...
+Un grano no hace granero, pero ayuda al compañero.
+Hoy hemos recogido naranjas del árbol dulces y amargas.
+Tus lágrimas de cocodrilo ya no engañan a nadie.
+La fiesta se desmadró y fue un auténtico despiporre.
+¿Te piensas que devolveré el importe de la deuda?
+No todo es susceptible de ser una propiedad privada.
+No hay mañana que deje de convertirse en ayer.
+Ainhoa y yo estamos juntos. pues has aguantado mucho.
+Y oyendo los enemigos de Judá y de Benjamín.
+Me voy a bailar hasta que el cuerpo aguante.
+Piensa mal y acertarás, aunque alguna vez te equivocarás.
+Aquel día la radio despertador zumbaba de manera reiterada.
+Los chiflados están todos encerrados en la antigua lonja.
+Hay muchos delincuentes en esa parte de la ciudad.
+Vivía en la cima del mundo, era el rey.
+No dejes para mañana lo que puedas hacer hoy.
+La edición de este año tendrá lugar en Granada.
+Con la cautela y sobriedad que requieren el momento.
+Es más vago que la chaqueta de un guardia.
+Un fracaso tan grande poco que nos lo imaginábamos.
+Por fin el gimnasio ha abierto sus puertas hoy.
+A la chita callando, hay quien se va aprovechando.
+Me duele la espalda si estoy mucho tiempo sentado.
+El estímulo neurosensorial no ha tenido la intensidad esperada.
+Se necesita un lenguaje que condense todo el discurso.
+Dicha convocatoria se enmarca en el proyecto de investigación.
+Hay que tener cuidado porque hay riesgo de deslizamientos.
+Pero que no nos engañen: queda mucho por hacer.
+Hablando del rey de Roma, por la puerta asoma.
+La visión de los derechos de autor que tiene.
+Puedes ampliar el rango de búsqueda utilizando otros buscadores.
+Hay que tener en cuenta los derechos del trabajador.
+Gamboa quiere enrollarse con Estela y no puedo permitirlo.
+Lo rastrero no sube: esta cumbre es el reino.
+Este cambio de responsabilidad parece conveniente para los usuarios.
+Inclusive hay quienes perezosos, y por ende sin afanes.
+En nuestra musa autóctona que habita en las glorietas.
+En menos que canta un gallo acabó la faena.
+Se ha bebido un Red Bull mezclado con ginebra.
+Agente de la ley local. Era hora que viniera.
+Los mensajes que me enviaba el abogado me confundían.
+Cuando el agua empiece a hervir añada la pasta.
+El arroyo se ha llevado las mesas del restaurante.
+Estaba más sucio que el palo de un gallinero.
+Con esa maniobra tan imprudente, se jugó el pellejo.
+A veces sueño que me caigo de la cama.
+Las lluvias torrenciales que están teniendo lugar estos días.
+Cien niños del mismo vientre y todos son diferentes.
+Bien. Ah sí, aquí tengo una nota sin importancia.
+Las habas rehogadas con butifarra negra me vuelven loco.
+Yo soy quien debería estar atado a ese cohete.
+Hay que tener más paciencia que el santo Job.
+Retrata también, en sus versos, el sufrimiento del campesino.
+De púrpura y de nácar, donde muere la aurora.
+Es desigual la lucha en la que se enfrentan.
+Intentar reducir la emisión de gases de efecto invernadero.
+El movimiento se demuestra andando y el cariño cocinando.
+Hace un sol de justicia. Me estoy asando vivo.
+Ricardo, haz el favor, sube al puente de mando.
+Agrestes surgían entre el rumoroso verdor de las cañas.
+Nos invitaron a todo, era como estar en Jauja.
+He estado enfermo y todavía me encuentro regulín regulán.
+Los soldados destruyeron el puente, la guerra ha terminado.
+Enseñemos a los chicos nuestro saludo secreto de amigos.
+Vilma, lo limpiamos esto a fondo, me ayudaron todos.
+Casi todos los años caen lluvias con similar intensidad.
+Los superventas no necesitan de las redes de intercambio.
+No hay bien ni mal que cien años dure.
+No hay nada como una buena tortilla de patatas.
+La batalla fue una carnicería y caían como chinches.
+Estaba más perdido que un pulpo en un garaje.
+El agua brota lenta, y en su remanso brilla.
+En este mundo tan globalizado se pierden las identidades.
+Un edificio bien diseñado no debería tener estos problemas.
+Se cree que es la reina de los mares.
+La venganza es un plato que se sirve frío.
+No envían la información de nuestras búsquedas a nadie.
+Al mal trabajador no le viene bien ningún azadón.
+Luego iré a la piscina. Ahora no tengo ganas.
+Dulce, estoy segura que está por ahí. Lo encontrarás.
+Siempre he querido poner en órbita a un astronauta.
+Saldremos de Barcelona por la C treinta y dos.
+Resultó ser un regalo envenenado, un caballo de Troya.
+Hoy se celebra el campus party de video gamer.
+Ainhoa, cuida de tu hermana. de la Cuadra, Ramiro.
+Persigue tus sueños o ellos te perseguirán a ti.
+Estas muy guapa esta mañana con tu vestido carmesí.
+Pese a lo que le pudiera parecer a Bautista.
+Es más corto que las mangas de un chaleco.
+Es un reloj de chichinabo pero da el pego.
+Niño, ponte recto que te va a salir chepa.
+Estos no demuestran ningún interés por el supuesto problema.
+Como es la de haber visto llorando una montaña.
+Es imprescindible un golpe de timón en la empresa.
+Esto es un quítate tu que me pongo yo.
+Los cafés del Barrio Gótico me estimulan la imaginación.
+Estoy muy espeso y no se me ocurre nada.
+De fuera vendrá quien de tu casa te echará.
+Soy yo el que debería estar en ese cohete.
+Cuando haga vacaciones iré cada día a la playa.
+Pensará que nunca habían visto un juguete nuevo antes.
+Estoy harta de tener que repetir siempre el mismo.
+Al amigo y al caballo, no hay que cansarlos.
+Eres triste, extraño hombrecito, y tienes mi piedad. Adiós.
+No hay nada que yo no haga por tí.
+La niña dice que de mayor quiere ser taxidermista.
+Las locuras hechas en nombre de la propiedad intelectual.
+Gracias a la aparición de nuevas aplicaciones de comunicación.
+El viaje a China lo dejaremos para pasado fiestas.
+La lluvia golpeaba el cristal en un compás permanente.
+Por el puente de la Purísima iremos a Finlandia.
+Está chupado, lo hago hasta con los ojos cerrados.
+Le gusta la chica de la falda de cuadros.
+No pienso seguir discutiendo. Para ti la perra gorda.
+El mundo progresa con la gente que se atreve.
+La falta de legitimación de estos intentos de empoderamiento.
+La patria es el último refugio de los cobardes.
+Gastó mucho y ahora tendrá que apretarse el cinturón.
+La red de maestros organiza un seminario en Torelló.
+El que se fue a Sevilla perdió su silla.
+No hay más que hablar y punto en boca.
+Cualquier otro juguete daría sus partes por ser tú.
+Hay que tomar tres piezas de fruta al día.
+Cuando llegó su abuela, se lo comió a besos.
+De ahora en adelante, debes cuidar bien tus juguetes.
+El anticiclón se prolongará hasta la semana que viene.
+El periódico es gratuito los miércoles por la mañana.
+Desde que va al gimnasio está hecho un toro.
+Por el humo se sabe donde está el fuego.
+El profesor de química nos enseñó la tabla periódica.
+Los cobardes mueren muchas veces, los valientes solo una.
+No puedes dejar que las pesadillas te hagan mella.
+Si usted quiere que sus hijos no sean señalados.
+Los grandes exaltados defensores de la cultura, las tiendas.
+Si queremos un mundo mejor, olvida el coche privado.
+Los organismos públicos se financian a través de impuestos.
+A ese gato tan viejo le quedan dos telediarios.
+Allá va el niño, donde le tratan con cariño.
+La verdad, intento ser aterrador, pero no lo consigo.
+El trabajo bien hecho da alegría en el pecho.
+Aquello era un diálogo para besugos, sin sentido alguno.
+Tenía más hambre que el perro de un ciego.
+Siendo la unidad de medida el kilobit por segundo.
+Los del ayuntamiento siempre se piensan que tienen razón.
+Desde allí se divisaba el jardín lleno de flores.
+Dios le da narices al que no tiene pañuelo.
+Ricardo, vamos a hacerlo firme. frena bien las cadenas.
+Dios le da pañuelo a quien no tiene mocos.
+El chico le dijo a su madre los suspensos.
+Dios le da mocos al que no tiene pañuelo.
+Coincidieron en el bar y se armó la Marimorena.
+Bibi lleva un traje que la hace más alta.
+¿Quién podría confirmar la existencia de un Alter Ego?
+Gallo que no canta, algo tiene en la garganta.
+La vida está llena de nuevas experiencias cada día.
+Iba todo ciego porque se pilló una buena cogorza.
+Saldrás a la calle cuando las ranas críen pelo.
+A esto hay que unir a la sociedad civil.
+Los juegos que más me gustan son los simbólicos.
+Asistió a un acto organizado por el Rotary Club.
+Se elimina las relación directa entre Granada y Algeciras.
+Hay quien dice que viven hadas en esa arboleda.
+Le soltó un cuento chino y así se libró.
+Nunca encontró su media naranja y se quedó soltera.
+Bajo la sábana la cama está fría y tú...
+¿Alguien sabe de quién es esta chaqueta tan linda?
+De dicha manera no sirven de atractores del tráfico.
+La Matilde tiene halitosis, pero canta como los ángeles.
+Si fuera en invierno aún. Pero ahora no importa.
+Por beber agua limpia, bebe agua y bebe luz.
+Los humanos han llegado a la Luna de Valencia.
+¿Y te han hecho pagar por unos pantalones desgarrados?
+Recibi tu correo esta semana, espero impaciente tu respuesta.
+Vuelve la costumbre de hacerse fotos con los difuntos.
+No te arrimes tanto y que corra el aire.
+Protejo a la galaxia de la amenaza de invasión...
+Siendo la protesta un rotundo repudio al Presidente Macron.
+Fue un comportamiento limpio, honesto, sin tacto e inconsciente.
+¡No era un buen complot para involucrar a Gloria!
+Las protestas sólo pueden describirse como un rotundo repudio.
+Los Xiquets de Valls hacen unas actuaciones muy largas.
+Nada puede decirse que no se haya dicho antes.
+Madrid, Barcelona, por fin vamos a ver el clásico.
+Como saben los que algo saben de Derecho Penal.
+Lleva toda la vida viviendo de la sopa boba.
+La gente es muy falsa. Tanto tienes, tanto vales.
+Diles a estos simpáticos juguetes que no estás muerto.
+La luz; un ternerito viene, y luego se arrodilla.
+Simpático congresista que en Julio presentó una propuesta de ley.
+Gastan miles y miles de millones de euros cada año.
+Alberto es nombrado arzobispo de Magdeburgo a los veintitrés años.
+Septiembre o seca las fuentes o se lleva los puentes.
+La Ley dice que hay que mantener los caudales ecológicos.
+Y ahora, aunque es cierto que yo soy pariente cercano.
+Hace treinta años que vivimos juntos y todavía me sorprende.
+Detrás de un gran hombre, siempre hay una gran mujer.
+¿Qué hay para desayunar? Tengo un hambre que me muero.
+Ya que resulta extraño que no todos tengan algo incorrecto.
+También hemos experimentado con lenguajes de programación para diseñar bots.
+Tengo ciento cuarenta y ocho mensajes de correo para abrir.
+La ignorancia de la ley no exime de su cumplimiento.
+Visite una tienda de móviles para renovar el que tengo.
+Hace millones de años, los dinosaurios caminaban por la tierra.
+Era un coche bueno, bonito y barato. Toda una ganga.
+Yucatán es una de las treinta y dos entidades federativas.
+Dijo el gitano, pleitos te dé Dios, y los ganes.
+No estaría mal que de vez en cuando se reivindicara.
+Nos tienen que importar un bledo los derechos de autor.
+A perro viejo, no hay quien le enseñe trucos nuevos.
+Vengo en son de paz. Dígame como es el exterior.
+Aquel hombre no parará hasta que hoy concluya el negocio.
+El siglo veinte es el más trágico de la historia.
+Era un diálogo de sordos donde ninguno escuchaba al otro.
+Hoy la pescadilla iba barato, pero las gambas eran carísimas.
+Dichas formas ayudaban a crear sinergias entre territorios y comunidades.
+Si quieres con tu familia reñir, echa algo a repartir.
+Eran como agua y aceite, no pegaban ni con cola.
+Pero ninguno de ellos te querrá como lo hago yo.
+Y desollará el holocausto, y lo dividirá en sus piezas.
+Entre pitos y flautas se me pasó la tarde volando.
+La lengua no tiene hueso, pero corta lo más grueso.
+Ahora ya no sé si tengo hambre o no tengo.
+Los dados tienen seis caras, al menos en mi pueblo.
+Espero que algún día tengas tanto éxito como tu padre.
+Julia, no soy el tipo de hombre que tiene mascotas.
+A enfermo, niño o anciano, hay que tenderles la mano.
+Parece demasiado bueno para ser verdad. Aquí hay gato encerrado.
+Esperemos que el físico astral venga a hacerle una visita.
+Tiene muy mal beber y se pelea cuando se emborracha.
+Tengo demasiada hambre para ir a montar en bici ahora.
+Di tu secreto a tu amigo y serás su cautivo.
+Fue un otoño muy seco y cayeron solo cuatro gotas.
+Ya está llegando el tren, en un tris estoy ahí.
+La música que más se escucha es del género reggaeton.
+Dice que está enfermo pero tiene más cuento que Calleja.
+Me he de cambiar las gafas, ya no me clichés.
+En tu suelo, ya no ruge la voz del cañón.
+Tails lleva gran cantidad de aplicaciones libres para la privacidad.
+He tenido mucho apoyo de la gente que me sigue.
+Aunque debe nacer quien me haga pasar por el aro.
+Otro tiempo vendrá, y el que hoy no puede, podrá.
+Aquí mismo en la camioneta. Estoy seguro que está allí.
+Un respeto a las canas que soy mayor que tú.
+La venganza no es algo que fomentemos en mi planeta.
+Se durmió en los laureles y perdió el primer puesto.
+Contentos y alegres los dos muchachos nadaban ajenos al mundo.
+De quedara uno solo, estoy a favor de hacerlo monarca.
+Cuidado con ese libro viejo que lo vas a descuajeringar.
+De los cuarenta para arriba, no te mojes la barriga.
+Ni tengo padre, ni madre, ni perro que me ladre.
+Enlázalos, vaquero. Sólo recuerda lo que tu viejo amigo dijo.
+Al caballo, antes de ponerle freno, hay que darle educación.
+El olivar hace el bien, aunque le hagan el mal.
+Rufo, acudía victorioso, moviendo su cola, lamiéndome las manos agradecido.
+Le encantaba chinchar y hacer rabiar a su hermana pequeña.
+Este último tipo de agresiones machistas online no es aislado.
+Dicha convocatoria se enmarca en el proyecto sobre procesos creativos.
+No hay guerra más hiriente que entre hermanos y parientes.
+Estuvo encerrado en la cárcel por más de cuarenta años.
+No crean que tengo algo en contra de los telépatas.
+Insistió y se empeñó hasta llevarse el gato al agua.
+Julia, hay rumores de que ese pato viene de tierra.
+La belleza está en el interior de un Ferrero Rocher.
+Siendo debido su nombre a los chalecos de alta visibilidad.
+Hoy salimos a pasear en bicicleta por la vía verde.
+Cuando bailaba sardanas le tintineaban los duros en el bolsillo.
+Le gustaba machacarse y castigarse el cuerpo en el gimnasio.
+Nunca vi mayor afán, que muchos hijos y poco pan.
+Estos buscaron su registro de genealogías, y no fué hallado.
+¿Ganan mucho los cantantes por la venta de sus discos?
+¿El cerebro de la derecha es el del señor Ambrosio?
+Si queda uno solo, estoy a favor de hacerlo monarca.
+Es más fácil estudiar un idioma cuando eres un niño.
+Lo tengo atravesado desde que lo conocí, no lo soporto.
+Bebe el agua a chorros y el vino a sorbos.
+No hay palabra mal dicha si no es mal entendida.
+En un documento de diciembre esta entidad ponía de manifiesto.
+No hay manera de que aprenda las tablas de multiplicar.
+No sabemos por qué hoy no ha venido a trabajar.
+Fue un duro entrenamiento en el que mojaron la camiseta.
+Pues que siga toda la noche y el mes también.
+Cuando el grajo vuela bajo, hace un frío del carajo.
+No conozco ninguna editorial que le quiera publicar los poemas.
+Caballo que de joven no corre, dentro lleva la carrera.
+Aunque la mona se vista de seda, mona se queda.
+Ainhoa, me hizo creer que yo le gustaba a Ulises.
+Hoy es el primer día del resto de mi vida.
+Este niño no para de hablar ni debajo del agua.
+Se creía muy listo pero le dieron gato por liebre.
+En Castilla, nueve meses de invierno y tres de infierno.
+La fiesta fue todo un éxito, había gente a tutiplén.
+Comía a dos carrillos como si no hubiera un mañana.
+Los agresores se identificaban mayormente como parte de la comunidad.
+Secreto bien guardado, el que a nadie se ha contado.
+No hay secreto mejor guardado que aquel que todos conocen.
+Mientras la televisión te condena a pena de aburrimiento perpetuo.
+Frente a un cambio de táctica de la policía antidisturbios.
+Como tenga que contar hasta tres, te vas a enterar.
+Es mejor hacer borrón y cuenta nueva que guardar rencor.
+Si los fans descubren otros mejores, el superventa puede caer.
+Esta película es la bomba. Me chifla y me encanta.
+Con esa letra de médico no hay quien entienda nada.
+Tuvo que ir lejos, hasta donde Cristo perdió el gorro.
+Se pensaba que las naranjas eran una fruta de verano.
+En esta encarnizada lucha contra el intercambio de obras intelectuales.
+Esta ciudad no es lo suficientemente grande para nosotros dos.
+Hoy comeremos parte del clan en la casa de Arabial.
+Las fotografías que cuelga en Instagram me hacen pasar vergüenza.
+Ay madre, y yo que pensaba que nos sobraría tiempo.
+Que yo sepa siguen aportando su presencia en las protestas.
+Más fácil es la obra juzgar que en ella trabajar.
+Por la noche nos juntábamos en una playa y cantábamos.
+Desde ayer que la tía no se encuentra demasiado bien.
+En abril aguas mil y todas caben en un barril.
+Te felicito. Alguien menos fuerte hubiese hablado bajo tal tortura.
+Quien a buen árbol se arrima buena sombra le cobija.
+Y luego se oye un ruido por lomas y floresta.
+Cuando se cansó de ella la mandó a tomar viento.
+Ellos hacen buena pareja, se van a casar en mayo.
+Esta semana voy a entrar media hora antes cada día.
+Sensibilizados es el nombre que reciben los que huyen espantados.
+Volvió convertido en todo un hombre de pelo en pecho.
+El cura se llama Miguel y tiene las mejillas rojas.
+Según sus fuerzas dieron al tesorero de la obra sesenta.
+Hay personas que creen ser moralmente superiores a los demás.
+Este ha sido el verano más caluroso en muchos años.
+Me trajeron la cuenta y tuve que aflojar la mosca.
+Le imponen a estas localidades un servicio fragmentado de tren.
+A mi amiga Sara, le acaban de robar la mochila.
+El rio Pas discurre por el valle del mismo nombre.
+La falta de educación es un signo de nuestros días.
+Mira que te mando que te esfuerces y seas valiente.
+Quizás no somos muchos, pero tenemos muchas ganas de trabajar.
+El ayuntamiento suele estar en el centro de la ciudad.
+El proyecto tiene previsto la construcción de aproximadamente de torres.
+A falta de hombres buenos, a mi padre hicieron alcalde.
+Lo hace tan bien que hay que quitarse el sombrero.
+En un abrir y cerrar de ojos, lo tienes hecho.
+Las banderas ondean a media asta en señal de duelo.
+Está celebrando que ha conseguido un ascenso en el trabajo.
+Durante el día los escorpiones se esconden bajo las piedras.
+No hay peor ciego que el que no quiere ver.
+Este coche es más lento que el caballo del malo.
+También puedes usar uno vacío y un programa de grabación.
+Ainhoa, me hace tan feliz que creas que podemos intentarlo.
+Hasta los mísmisimos... y Paco no ha conseguido el nombramiento.
+Fátima, se llamaba aquella moza que me rompió el corazón.
+Y fué la tarde y la mañana el día cuarto.
+La falta de legitimación por parte de los movimientos sociales.
+Y fué la tarde y la mañana el día quinto.
+Lo quiera o no, es un descendiente de los invasores.
+Y fué la tarde y la mañana el día sexto.
+Esta noche han quemado un contenedor frente a su casa.
+Al final se rajaron y tuvieron que bajarse los pantalones.
+Mi abuelo siempre decía que cada año nacen más tontos.
+Podríamos ir a Figureros antes de la fiesta mayor, ¿Luisa?
+Mirian bajo la escalera, un ruido misterioso, como un crujido.
+En cambio, su hermano siempre ve la botella medio vacía.
+Me gusta cuando haces el pino puente en el césped.
+Se tomaba muy a pecho su trabajo, era muy cumplidor.
+Yo me fuí llena, mas vacía me ha vuelto Jehová.
+En los últimos cinco años, se han duplicado los conciertos.
+A partir de mañana por la tarde bajarán las temperaturas.
+Y fué la tarde y la mañana el día tercero.
+La operación de actualización debe ejecutarse con privilegios de superusuario.
+Iba viento en popa pero al final le salió rana.
+En cuanto se olió el percal, tomó las de Villadiego.
+En ella podemos escoger el tipo de codificación a aplicar.
+Para hacer bien el amor hay que venir al sur.
+La situación actual del Cambio Climático en un ámbito general.
+El partido comienza a las ocho en punto asique prepárate.
+El papeo ya está listo. Vamos a mover el bigote.
+Las cortinas rojas hacían que la habitación pareciera el infierno.
+No hay cinturones de seguridad en la zona de carga.
+La suerte está echada y ya solo nos queda esperar.
+El tren pasaba por los túneles haciendo un estruendo horroroso.
+La ligereza de sus opiniones estaba fuera de toda duda.
+Pero ellos son caníbales. Los vimos comer a otros juguetes.
+Quien no comprende una mirada tampoco comprenderá una larga explicación.
+Ahora, seamos educados y demos a cualquier cosa allá arriba...
+Nuestro pariente es aquel varón, y de nuestros redentores es.
+La envidia sigue al mérito, como la sombra al cuerpo.
+Es más difícil que buscar una aguja en un pajar.
+El pueblo que olvida su Historia está condenado a repetirla.
+En comparación con a las muestras analíticas del año anterior.
+No le preguntes que siempre se enrolla como una persiana.
+La profesora puso muchos deberes al final de la clase.
+No hay que mentar la soga en casa del ahorcado.
+Veinte euros a mano y que no sepan demasiado de música.
+Elsa sale de la reunión con los vecinos del cuarto segunda.
+Lo menos que puedo hacer por ti es darte tres euros.
+Congrega a todo el mundo para una reunión, y estate feliz.
+¡Vaya fauna! ¿Es qué ha llegado el circo a la ciudad?
+Ahora, notorio sea al rey, que si aquella ciudad fuere reedificada.
+Se defendió diciendo que estaba preocupado por los derechos de autor.
+Sevilla sigue siendo la única provincia que muestra un descenso paulatino.
+Tengo que cambiar las ruedas ya porque las tengo muy gastadas.
+Los derechos de autor nacieron con la invención de la imprenta.
+Grijalba, vista desde el mar, recuerda esos paisajes de caserío inverosímil.
+Qué ganas tengo de acabar ya y tumbarme a la bartola.
+Me busca las cosquillas, pero no sabe que tengo mucha paciencia.
+La carta que nos enviasteis claramente fué leída delante de mí.
+En teoría, a las ocho estoy allí, pero igual se retrasa.
+El nombre es una referencia a los chalecos que llevan puestos.
+Aunque los mensajes que recibas en ella desaparecen en una hora.
+Morbihan es un departamento francés situado en la región de Bretaña.
+En el país de los ciegos el tuerto es el rey.
+El peine del lavabo de la entrada está llena de piojos.
+En defensa de la singularidad y valía del ibérico de bellota.
+Como no tenía pelos en la lengua, se despachó a gusto.
+Si el ocio te causa tedio, el trabajo es buen remedio.
+Me encuentro pichín pachán, no estoy bien pero tampoco estoy mal.
+Cuenta hasta diez e intenta no echar más leña al fuego.
+Para un gestor discográfico los huevos fritos con patatas son baratos.
+Era un gandul redomado que no daba un palo al agua.
+Era un pueblo muy rico donde ataban los perros con longanizas.
+Sobre gustos y colores no se ponen de acuerdo los autores.
+Loado sea Jehová, que hizo que no te faltase hoy pariente.
+Gamboa, quiero a todo el mundo prevenido, con chalecos y juntos.
+La inocencia angelical de la pequeña relucía en toda la estancia.
+Lo siento. Es que me pongo muy nervioso antes de viajar.
+Sana, sana, culito de rana. Si no sana hoy, sanará mañana.
+Ahora me dedico a los bolos y tengo un futuro prometedor.
+Ese vestido me queda como un guante, parece hecho para mí.
+Aunque la jaula sea de oro, no deja de ser prisión.
+Chincha rabiña que mis padres son ricos y los tuyos no.
+El nombre del varón con quien hoy he trabajado es Booz.
+Ainhoa, ve al camarote, coges a tu hermana y la llevas.
+Más fácil es darle a la lengua que a las manos.
+¡Menudo susto! Ahora mismo me pinchan y no sangro ni gota.
+A caballo corredor y hombre reñidor, poco les dura el honor.
+Tengo un tractor amarillo, que es lo que se lleva ahora.
+Se daba muchos aires pero solo era una cantante de pacotilla.
+Gamboa, habla con ellos. debes decirles que no le hagan nada.
+Hay que ser valientes y tomar el toro por los cuernos.
+Vigila lo que dices no vayas a mear fuera del tiesto.
+La niña decidió dejar atrás las muñecas, y jugar al fútbol.
+Los niños han ido con Platero al arroyo de los chopos.
+La intervención de la entidad financiera fue un balón de oxígeno.
+El siguiente, tras otra revalida que llamaban Selectividad, sería la Universidad.
+Hay que ganarse el pan con el sudor de la frente.
+Grijalba está en la costa, y hubiérale sido mejor continuar embarcado.
+Se pasaba todo el día desnudo con la chorra al aire.
+Para la industria discográfica los huevos fritos con patatas son baratos.
+El tren sale de la estación a las seis y media.
+Vive rodeado de gatos y perros que recoge de la calle.
+Se están abriendo nuevos espacios de acogida, pero no son suficientes.
+Trabaja como si vivieres siempre y vive como si murieses hoy.
+Niño, ve a correr un rato, a ver si te relajas.
+Te prometo que no voy a poner otra peli de zombis.
+Se pasa el día echándose flores como si no tuviera abuela.
+El niño se cayó y empezó a llorar como una magdalena.
+Susana batió el récord de atletismo de la escuela esta mañana.
+Aparece, a los dos años de desarrollo, la nueva versión estable.
+Antes de empezar, si el idioma por defecto es el inglés.
+Paseaban por la calle de la mano sin rumbo, sintiéndose cómplices.
+Al bodorrio de tu prima fue todo el pijerío de Madrid.
+A mí me parece que confundes la gimnasia con la magnesia.
+Le dio tan buen consejo que no cayó en saco roto.
+Ya la otra semana a ver si coincidimos en el kite...
+A esta carne le falta algo, échale un poco de ajilimójili.
+Domingo vamos de boda y todavía no sabemos qué nos pondremos.
+Se miran un momento y después, con mucha solemnidad, se besan.
+El mayor peligro de las redes de pares es la diversificación.
+No reparó en gastos y tiró la casa por la ventana.
+Hay serpientes que son similares a otras para parecer más peligrosas.
+Enrique llamo a su puerta Marta estaba esplendida como una diosa.
+El Prat de Llobregat es un municipio que ha crecido mucho.
+Y los hijos de Aarón sacerdote pondrán fuego sobre el altar.
+De este modo influir en la planificación ofrecida por la compañía.
+Una borrasca se acerca por el Cantábrico y dejara fuertes precipitaciones.
+Negativo. No hay arneses de restricción en el área de carga.
+De Josés, Juanes y asnos, los hay en todas las casas.
+Suegros, ricos y tacaños, no se mueren ni en cien años.
+Y sin comerlo ni beberlo, me vi envuelto en un fregado.
+No acostumbraba a beber y pilló una tajada como un piano.
+Deja el diente bajo la almohada y vendrá el ratoncito Pérez.
+Cada cual habla de la fiesta según le va en ella.
+La pleamar de hoy es a las cuatro de la tarde.
+Tira la piedra y esconde la mano. Es un cobarde traidor.
+Este niño es bobo. Tiene menos luces que un barco pirata.
+El videojuego no es algo de hombres, sino que esta masculinizado.
+Desde que se lo compró, parece un niño con zapatos nuevos.
+A esa gente le gusta ser moralmente superiores a los demás.
+Las fotografías reproducidas en el presente son solo a título ilustrativo.
+Algunos montan a caballo para que no los muerdan los perros.
+Pero quisiera que se disipase el humo denso que te envuelve.
+Era la transformación de un algo simple en algo más complejo.
+¡Qué bien! El mensajero ha llegado a casa con mi regalo.
+Cuando el sabio señala la luna, el necio mira el dedo.
+Se realizó una denuncia para que se investigue si hubo acceso.
+En la fiesta no faltaba de nada, había chicas a cascoporro.
+Lo intentó de todas las formas posibles, pero no hay tutía.
+Le pidió un trozo de tarta pero le dijo que nanay.
+Era un niño muy travieso que le sacaba de sus casillas.
+Muchas de estas prácticas tienen una larga tradición en el mundo.
+Parece que la hija de la difunta excusó su previsible inasistencia.
+La tierra de Borinquén es un jardín florido de mágico primor.
+La razón por la que están tan presentes no la señalan.
+El Salvador se encuentra en centromerica y es un buen país.
+Julia, me gusta que me hagas los mismos juegos que ella.
+¿No es Booz nuestro pariente, con cuyas mozas tú has estado?
+Pero me parece que los del año que viene ya nacieron.
+No te canses mucho en el trabajo. Yo no lo haré.
+No creo que todo el mundo siga el programa de Jerry.
+En la fiesta no faltaba de nada, había comida a porrillo.
+El que roba a un ladrón tiene cien años de perdón.
+El que a buen árbol se arrima buena sombra lo cobija.
+Cada año, en julio, se van unos días en el Pirineo.
+Esos límites se justifican porque el objeto de la propiedad intelectual.
+En el fondo son el mismo perro pero con distinto collar.
+De los que ya habían ido, mucho hacía que no iban.
+Estás lustroso y de buen año. Habrá que ponerse a dieta.
+Cada vez que cojo la moto me hago un viaje largo.
+¿Dónde esta la sección de deportes? segunda planta a la derecha.
+Si no te gusta planchar, no te compres ropa de hilo.
+Los olores a jazmín y rosas se entremezclaban en placentera fusión.
+Le gusta ir en cueros como Dios la trajo al mundo.
+Estos informes anuales dieron lugar a denuncias de las Fiscalías provinciales.
+Llega el lienzo que traes sobre ti, y ten de él.
+La comarca de las Garrigues tiene un enclave en el Valle.
+Había bastante gente de nuestra edad del norte de los Pirineos.
+Deja ya de dar la matraca que me duele la cabeza.
+El origen de estas croquetas es una receta de la abuela.
+Granada con su área metropolitana es la tercera ciudad más contaminada.
+Marzo ventoso y abril lluvioso hacen de mayo florido y hermoso.
+Júntate con mis criados, hasta que hayan acabado toda mi siega.
+Iremos en el coche de San Fernando, a patita y andando.
+He marcado con un recuadro los aspectos que parecen más llamativos.
+¡Páginas y páginas de poesías ridículas me ha dejado en herencia!
+Sea arduo y estés muy, muy lejos de tu dulce hogar...
+El vino para los reyes y el agua para los bueyes.
+Introduzca el número secreto y siga las indicaciones de la pantalla.
+En el examen sólo se permite un bolígrafo azul o negro.
+Uh, correcto. El cohete esta asegurado a la guia de alambre.
+Sin un navegador así, cada vez que te conectas envías mensajes.
+Rosa que alegría, mirarme en tus ojos abiertos serenos y cálidos.
+Sólo nos queda el jaleo de una noche que no vendrá.
+Todas esas pequeñas cosas que rodean la vida en el campo.
+Hay que temer más a los vivos que a los muertos.
+La única manera de tenerle ganas a la música es escuchándola.
+El desván estaba oscuro, un fino rayo de luz lo cruzaba.
+Se fue de la discoteca porque no le gustaba la música.
+Le puso los cuernos a su novia con su mejor amiga.
+El hijo del vecino está majara y le falta un tornillo.
+La deuda de Alberto con los Fugger era de treinta mil ducados.
+Estos vertidos pueden estar provocando un daño sustancial en las aguas receptoras.
+El diseño de los sistemas de encriptación y cifrado ha ser público.
+Tía Lucía se pasa todo el día compartiendo fotos antiguas en Facebook.
+Si su ofrenda fuere holocausto de vacas, macho sin tacha lo ofrecerá.
+Bueno, yo traje mi dinosaurio que come perros con campos de fuerza.
+Agarra fuerte el bolso que aquí hay muchos amigos de lo ajeno.
+De momento se ha prorrogado el plazo tras declararse la causa compleja.
+A Dios, al padre y al maestro, tenga el niño gran respeto.
+No puedo venir porque tengo que acompañar a mi madre al médico.
+Parece que ya somos treinta y siete millones de usuarias de internet.
+A Dios pongo por testigo de que jamás volveré a pasar hambre.
+No tengo estadísticas de cuantos de ellos puedan quedar en este mundo.
+Con un seis y un cuatro hago la cara de tu retrato.
+Se le recuerda también que es un daño a las especies protegidas.
+El juez que investiga el caso dice que hay indicios de delito.
+Los autores que han decidido autoeditarse su obra no lo tienen fácil.
+Para frenar esa situación las leyes fingen sólido lo que es gaseoso.
+Bueno, seguro, mírenlo. Tiene más cosas que un cuchillo del ejército suizo.
+En esa casa hay un niño que piensa que eres el mejor.
+El primer paso es reconfigurar los archivos de la lista de fuentes.
+No hay mal que cien años dure, ni cuerpo que lo resista.
+Es un chaquetero que ayer era de izquierdas y hoy de derechas.
+Es un niño muy fantasioso que tiene muchos pájaros en la cabeza.
+Hoy ya me he tomado tres cafés, puede que no tome más.
+¡Qué contenido tan chapucero que hay en la revista de la escuela!
+Una copia tan perfecta que a duras penas se distingue del original.
+Es un caso, vamos a la playa y se deja el bañador.
+Hemos hecho una comida rápida; un par de bocadillos y una caña.
+Cuando quieres darte cuenta, ya es tarde y no hay vuelta atrás.
+En noviembre tomaremos una castaña que no te la puedes ni imaginar.
+Brille hermosa la paz en tu cielo, nada empañe tu gloria inmortal.
+El editor, una especie de gestor de los autores que cede todo.
+En un documento de diciembre esta entidad de gestión ponía de manifiesto.
+No me tires de la lengua que prometí no contárselo a nadie.
+Noemi, b, vende una parte de las tierras que tuvo nuestro hermano.
+Hay que hacer visible el problema de la mujer en la red.
+He señalado con un recuadro los aspectos que pueden ser más llamativos.
+A comer, beber, bailar y gozar que el mundo se va acabar.
+Quien el puchero del vecino quiere probar, deje el suyo sin tapar.
+Linares la sigue, dándose vuelta para mirar con curiosidad a doña María.
+Entre el frío y el hambre se quedó pajarito y la diñó.
+Para su madre será muy guapo pero Juanito es un feto malayo.
+MusicBrainz es una enciclopedia abierta de música que recoge metadatos sobre música.
+Lo que no te mata te hace más fuerte y además engorda.
+A día no se había hecho público la situación de las infraestructuras.
+Intentaba recoger basura de la calle y venderlos, pero no lo conseguía.
+José llegó a la Formentera hippy de los setenta y se quedó.
+Al día siguiente de la llamada de atención lo retiraron del servidor.
+Deja ya de comerme el tarro que te he dicho que no.
+Al perro y al gato no les pongas en el mismo plato.
+Más tonto que Raimundo que hizo una carrera solo y quedó segundo.
+No hay que fiarse de él porque es más falso que Judas.
+Son a los que se refiere cuando se lamenta de su infracción.
+Una vez aprendida resulta una herramienta bastante sencilla en su uso diario.
+Me pidió el coche pero le dije que naranjas de la China.
+Que la venganza no es una idea que promocionemos en mi planeta.
+Córdoba ha dejado de ser la provincia con el porcentaje global mayor.
+Ponte en pie, alza el puño y ven a la fiesta pagana.
+Niño, si no bajas ahora mismo te bajo yo de un sopapo.
+Le arreó una colleja en todo el cogote con la mano abierta.
+¡Es el voto que el alma pronuncia, y que heroicos sabremos cumplir!
+La hermana pequeña es un encanto pero la mayor es una vacaburra.
+Tenía un vacío inmenso en la barriga y no era de hambre.
+Ese listillo se gana el pan con el sudor del de enfrente.
+Era un ladrón de poca monta que no llegaba ni a ratero.
+Me parece que con el carné de familia numerosa nos harán descuento.
+Si no te gusta, déjalo, no te lo comas a la fuerza.
+Ha resuelto la ecuación mucho más deprisa de lo que se pensaba.
+Si es así, no se puede confiar en la seguridad del servicio.
+Se perdió por la montaña y tuvieron que llamar a los Mossos.
+Trabajó todo el día como un burro y durmió como un ceporro.
+En el mundo de los tuertos, los artistas defienden a sus parásitos.
+No sabrás como es hasta que no te pongas en sus zapatos.
+Parece que han estado un largo fin de semana en la playa.
+Estupendo. Y si alguien nos ataca, le haremos parpadear hasta que muera.
+La peli era un descojone. Se me saltaban las lágrimas de risa.
+Deja ya de jorobar a tu hermano que se va a enfadar.
+Fuerte como el viento. Salvaje como el viento. Libre como el viento.
+Mi profesor dice que la inteligencia artificial acabará con la especie humana.
+¿Se te ha ocurrido ya lo que vamos a cenar esta noche?
+Llegó a casa con una buena merluza y le cantaron las cuarenta.
+Ya sabe que la juventud actual es vaga y no queremos trabajar.
+Y muchos de los sacerdotes, ancianos que habían visto la casa primera.
+Tanto va el cántaro a la fuente que al fin se rompe.
+Tanto va el cántaro a la fuente que al final se rompe.
+El jugador zurdo se llama Linares y juega con la selección nacional.
+Las dos primeras han experimentado una clara mejoría del grado de conformidad.
+Se incrementa el riesgo de que se produzcan desastres de este tipo.
+Los tacos que salen de tu boquita de piñón son deliciosos, Marc.
+Pocas veces esos dueños son los que un día crearon las obras.
+No han de estar ni dentro ni junto a los barrios históricos.
+Caía la tarde. De Huelva llegaba un olor a marisma, a brea.
+Dicen que este año el exámen ha sido más difícil que nunca.
+Cuando la vio le dio un pasmo y se quedó embobado mirándola.
+Y no se dio cuenta hasta que alguien le abrió los ojos.
+Nada que interese a un hombre del espacio. Sólo a los juguetes.
+Trabajaba de sol a sol y echaba más horas que un reloj.
+Se pide que se abra un debate en torno al modelo ferroviario.
+Y cuando lleguemos allí, encontraremos un modo de llevarte a tu hogar.
+En mucho más se ha de estimar un diente que un diamante.
+Y vuelta la burra al trigo y que si la abuela fuma.
+Al no ser ciega, la justicia, por lo menos debíera ser daltónica.
+Los aparcamientos para visitantes deben situarse a la entrada de la ciudad.
+El número de guerras en el mundo es más bajo que nunca.
+Hay veces que damos la mano, y nos cogen el brazo entero.
+Hasta que se hartó de él y lo mandó a freír espárragos.
+En este encuentro se ha puesto de manifiesto la preocupación que tenemos.
+La habitación del hotel no era igual a la de la foto.
+La ardilla salto de la rama con un tesoro entre los dientes.
+Los partidos políticos tradicionales compiten con los populismos y los movimientos asamblearios.
+Sin contar la mucha que ya les da la serie de televisión.
+Un favor de ese tipejo es como recibir el beso de Judas.
+No tiene nada que ver, estás confundiendo el tocino con la velocidad.
+Hay que darle tiempo al tiempo y ver como acaba la cosa.
+La jornada finalizó con una acción de protesta ante el polo químico.
+María se agobia enseguida y se ahoga en un vaso de agua.
+Tendré que hacer varias paradas de metro para llegar a mi destino.
+Alguacil, puedo ver su morada desde aquí. Ya casi está en casa.
+He aquí que él avienta esta noche la parva de las cebadas.
+El valor de toma definitivo será el que surja del peritaje efectuado.
+¿No comprendes, acaso, que en nuestra situación necesitamos de todo el mundo?
+Como Juan Palomo, yo me lo guiso y yo me lo como.
+Y si nos gusta la zona podemos quedarnos un par de añitos.
+El volumen de salida no afecta al archivo de audio cuando se guarda.
+Un momento. Ser un juguete es mucho mejor que ser un guardián espacial.
+La ley del embudo, lo ancho para mí y lo estrecho para ti.
+El día que no me afeité, vino a mi casa quien no pensé.
+Realmente soy de una compañía más pequeña que fue comprada en una subasta.
+A orillas del caribe hambriento un pueblo lucha, horrores prefiriendo a pérfida salud.
+Un gran cuadro con un retrato al óleo de un capitán del ejército.
+No me toques las palmas que me conozco y me pongo a bailar.
+Sana, sana, culito de rana. Si no te curas hoy, te curarás mañana.
+Mira, en esa casa hay un niño que piensa que eres lo mejor.
+Del hombre los derechos Nariño predicando, el alma de la lucha profético enseñó.
+Lo siento. Es que me pongo me pongo tan nervioso antes de viajar.
+Lo que está en juego es el derecho al desarrollo de la personalidad.
+Oye. Ven acá y ve si me puedes sacar esta caja de herramientas.
+Le admiraba pero no era más que un gigante con pies de barro.
+El que tenga tienda que la atienda, y si no que la venda.
+Es de la Virgen del puño cerrado. No te da ni las gracias.
+Pero si es la única manera, estoy de acuerdo en destruir los ordenadores.
+Ven en el huerto, Marina, que te quiero enseñar el sistema de riegos.
+Produzca la tierra seres vivientes según su género, bestias y serpientes y animales.
+Tiene más hambre que el perro del afilador, que se comía las chispas.
+Ahora que había enseñado al burro a no comer, va y se muere.
+Hay mas estrellas en el cielo que granos de arena en una playa.
+Si vas a Nueva York te recomiendo que vayas a ver un musical.
+Cuando parecía que estaba acabado, resurgió de sus propias cenizas cual Ave Fénix.
+Son y han sido formas resilientes de gestionar, de forma sostenible y democrática.
+Cuando las barbas de tu vecino veas pelar, pon las tuyas a remojar.
+Cuando las barbas de tu vecino veas cortar, pon las tuyas a remojar.
+Es aconsejable tener una copia de seguridad de este archivo en otro dispositivo.
+En el coche de San Fernando, un ratito a pie y otro caminando.
+El primer castillo de diez de la temporada lo han hecho en Vilanova.
+Se le va la fuerza por la boca. Mucho ruido y pocas nueces.
+Mérida es la capital y ciudad más poblada del estado de Yucatán, México.
+Uno es dueño de lo que calla y esclavo de lo que habla.
+Sus fiestas, sus amores, algunos acontecimientos cotidianos como una tarde en el pueblo.
+Y Tenia Noemi un pariente de su marido, varón poderoso y de hecho.
+Memoria selectiva para recordar lo bueno, prudencia lógica para no arruinar el presente.
+Era un bar de ambiente y ambos teníamos ganas de comernos el mundo.
+No creo que este hombre alguna vez haya ido a la escuela médica.
+He visto a Miguel haciendo cola en la taquilla para comprar el billete.
+Salió pues del lugar donde había estado, y con ella sus dos nueras.
+El nombre de aquel varón era Elimelech, y el de su mujer Noemi.
+¿Por qué he hallado gracia en tus ojos para que tú me reconozcas?
+Ella tiene la cabeza sobre los hombros pero él está como un cencerro.
+El José fue de los primeros que encontró trabajo de todo el grupo.
+Todos esos momentos se perderán en el tiempo como lágrimas en la lluvia.
+Sacó también luego lo que le había sobrado después de harta, y dióselo.
+Los enlaces serán acordados con el juez de paz o el señor cura.
+Para el demiurgo, el universo sensible tiene la textura de una oblea muelle.
+Para los que han aprendido que también la pasión se mide con cifras.
+De los amigos me guarde Dios, que de los enemigos me guardo yo.
+Los caminos de la Dehesa tienen una grava que entra en las sandalias.
+Y cuando él se acostare, repara tú el lugar donde él se acostar.
+Son las siete de la mañana, la ciudad dormida despierta a la luz.
+Seguro es el posible retraso de la puesta en servicio de los mismos.
+Mas el pueblo de la tierra debilitaba las manos del pueblo de Judá.
+Era un famoso de medio pelo que no tenía ni donde caerse muerto.
+Manuel, hijo, la distancia mas corta entre dos puntos, es la línea recta.
+Nos llegamos a plantear irnos a vivir con ellos pero al final no.
+El que hace un cesto hace ciento, si le dan mimbres y tiempo.
+Que los pilotos aéreos hagan huelga durante el verano, ya es un clásico.
+Se fue por los cerros de Úbeda y no me enteré de nada.
+En primer lugar, asegúrate de realizar una copia de seguridad de tus datos.
+Las olas de la playa se llevaron tu nombre esculpido en la arena.
+Entonces se levantó con sus nueras, y volvióse de los campos de Moab.
+Mas los ojos de su Dios fueron sobre los ancianos de los Judíos.
+Era un actor de tres al cuarto que no había hecho nada importante.
+Si el perro muerde a un ciclista, te pondrán una multa muy merecida.
+¿De verdad son ejemplos de cantantes que comen solo a final de mes?
+Cuando termina la vida de la escuela, comienza la escuela de la vida.
+Pasan las horas y nadie ha hecho el gesto de lavar los platos.
+Si no te lo crees, ve tú pero yo ya te he avisado.
+¿Qué paté te gusta más, el de escalivada o el de finas hierbas?
+El viernes por la tarde vamos a la playa y luego cenamos allí.
+En el mes de enero, los ojos de las muchachas campesinas, el amor.
+Toma estos vasos, ve y ponlos en el templo que está en Jerusalem.
+Cuando el diablo no tiene nada que hacer mata moscas con el rabo.
+Las reglas de dominación y de socialización que se dan en el mundo.
+Cuando la pobreza entra por la puerta, el amor sale por la ventana.
+Cuando la pobreza entra por la puerta, el amor salta por la ventana.
+Que más bien está en el trasfondo de cada uno de sus poemas.
+Sólo nos queda el jaleo de una noche que no va a venir.
+Menudo susto me has pegado. Si me pinchas no me sale ni gota.
+El golfo de Morbihan es un mar interior localizado en la costa atlántica.
+Si lo tienes que hacer de cualquier manera, mejor que no lo hagas.
+A mi profesora le importa demasiado la gramática y muy poco el contenido.
+Oye, ve a mirar si las toallas de la playa ya están secas.
+Algunos artículos de sus colaboradores se pasean por el filo de los límites.
+Está en la luna de Valencia y no se entera de la mitad.
+Me he dejado las gafas de sol encima de la mesa del comedor.
+No pases por el bar de Javier o te dejaré antes de Ramos.
+No te lo tomes tan a la tremenda que no iba en serio.
+Cada vez que nos encontramos, se nos escapa la risa por lo bajo.
+Más sabe el necio en su casa que el cuerdo en la ajena.
+Sí, es un error, porque, para que veas, la cama es mi lugar.
+Le encasquetó el crío a los abuelos y se fue de picos pardos.
+Y no podía discernir el pueblo el clamor de los gritos de alegría.
+Entonces pusieron sobre él comisarios de tributos que los molestasen con sus cargas.
+El tiempo de expulsar viajeros a otros modos de transporte no es este.
+Las bicicletas eléctricas y los patines son la nueva movilidad en las ciudades.
+No he comido nada de pescado azul y ya se acaba la temporada.
+El día de la boda ya está a la vuelta de la esquina.
+Quien presta dinero a un amigo, pierde el dinero y pierde el amigo.
+Quedan sólo dos ensayos para el concierto, ya es necesario que nos despertemos.
+Es un modelo que se basa en la eliminación de los servicios normales.
+Si quieres que te sea sincero, ese es más malo que el hambre.
+Lentejas, comida de viejas, si quieres las comes y si no las dejas.
+No solo el Instituto y el científico se tomaron la historia en serio.
+Esta práctica terrenal que multiplica los panes y los peces de la cultura.
+El padre lo único que tenía que hacer era sentarse en un cojín.
+¡Madre, mía!. Si no lo veo, no lo creo y sigo sin creérmelo.
+No solo el Instituto y un experto se tomaron la historia en serio.
+Me toma por el pito de un sereno y no hace ni caso.
+Se ve que ha habido dos víctimas mortales por la ola de calor.
+No es más limpio el que más limpia, sino el que menos ensucia.
+A la misma conclusión llegaron los teólogos reunidos por iniciativa de la Conferencia Episcopal.
+Si se hace bien, es una ocasión de reconstruir el concepto de espacio público.
+Se había metido dos gintonics y ya le patinaba la neurona; no sabe beber.
+Y lo hace tan descriptivo, que hace que el lector, al leer sus versos.
+Y si su ofrenda para holocausto fuere de ovejas, macho sin defecto lo ofrecerá.
+Jehová Dios de los cielos me ha dado todos los reinos de la tierra.
+Ricaurte en San Mateo en átomos volando, deber antes que vida con llamas escribió.
+La primera noche dormirán en un refugio y el resto en tienda de campaña.
+Ha llamado la tía de Calella porque se pensaba que hoy era mi cumpleaños.
+Que Marta no vaya a Cornellá no significa que tú no tengas que ir.
+Soy el único que tiene información que revela la única debilidad de esta arma.
+Busqué de arriba a abajo, cariño, todo lo que pude encontrar fue su sombrero.
+Si hay algún mensaje de error o advertencia relacionado con un repositorio de terceros.
+Deja ya de hacer el canelo que se te están subiendo a la chepa.
+Y todas las almas de los que salieron del muslo de Jacob, fueron setenta.
+No te rías cuando te riño o tendré que enviarte al rincón de pensar.
+Feliz saltaba y cantaba la niña, la niña pintaba en el aire, feliz pintaba....
+Reposa esta noche, y cuando sea de día, si él te redimiere, bien, redímate.
+Al alguacil local y yo parecemos estar en algún tipo de estación de combustible.
+En zonas costeras existe un mayor acúmulo de moléculas de agua en el aire.
+Todos los niños nacen artistas. El problema es cómo seguir siendo artistas al crecer.
+Asociación de Compositores es un lugar de referencia para todos los aficionados al humor.
+El referéndum fue la excusa para abrir el gimnasio de la escuela y limpiarlo.
+Se necesitan dos años para aprender a hablar y sesenta para aprender a callar.
+Por San Blas, la cigüeña verás; y si no la vieres año de nieves.
+El pueblo de los hijos de Israel es mayor y más fuerte que nosotros.
+En su expansivo empuje la libertad se estrena, del cielo americano formando un pabellón.
+A veces los buenos nadadores se ahogan, y los mejores jinetes caen del caballo.
+La cultura es la vitamina que exige el derecho a la libertad de expresión.
+Yo era feliz; el mundo sonreía brindándome amoroso su ternura; Y yo, pobre inexperta.
+Y púsolas Dios en la expansión de los cielos, para alumbrar sobre la tierra.
+El azul es el color que han elegido para la habitación de los invitados.
+Las hojas secas danzan con las bolsas de plástico y los pañuelos de papel.
+La pinza es nuestro amo. La garra escoge quién irá y quien se quedará.
+Quería hacer mucho trabajo y entre una cosa y otra no hice nada bueno.
+Entro en casa, me quito la ropa y, reventado, me tiro en el sofá.
+Si vas a casa de cualquier músico verás que guarda como reliquia del pasado.
+Ver la paja en el ojo ajeno y no la viga en el propio.
+Era a los que podían, a los editores, a quienes iban dirigidas estas leyes.
+Patito se ha convertido de un tiempo a esta parte en una alternativa real.
+Después de un momento aparece Carmen por la izquierda y mira a todos lados.
+Tenemos dos orejas y una boca para escuchar el doble de lo que hablamos.
+Hay que superar la idea de que comer carne todos los días es sano.
+La temporada de fútbol comienza antes de que acabe la anterior temporada de fútbol.
+Todo eso de que el derecho penal se basa en el principio de proporcionalidad.
+Tal vez fuera el frío de sus manos lo que no le gustó nada.
+Los dibujos que los presos hacían en las paredes del castillo se conservan todos.
+Quería revisar el plan estratégico esta tarde, pero aún no me he podido poner.
+El hombre es el único animal que tropieza dos veces en la misma piedra.
+Me la suda, me la pela, me la bufa y me la trae floja.
+Quieres demostrar que eres gracioso y todo el mundo te tiene por un cerdo.
+Cesó entonces la obra de la casa de Dios, la cual estaba en Jerusalem.
+La era de la Red implica entre otras cosas el imperio de la imagen.
+Cuando el tonto sigue la linde, la linde se acaba y el tonto sigue.
+En materia de color, el que a cada uno le gusta es el mejor.
+No es que seas difícil de mirar, eres más feo que Pifio y punto.
+No para de roncar: o vas a ver al médico o pido el divorcio.
+Esos millones no importan para los que consideran sus intereses como los más importantes.
+Lo cierto es que es un dato que me parece que se queda corto.
+No hagas a los demás lo que no quieras que te hagan a ti.
+# --- B · L:// tiny-voca-latam (CC0-1.0) ---
+¿A qué hora sale la camioneta para Xela?
+¿Cuánto cuestan los tamales de chipilín en el mercado?
+¿Ya probaste el pozole que hace mi abuela?
+¿Vamos a Antigua Guatemala el próximo sábado?
+¿Desde cuándo vives en Mixco?
+¿Has visto el lago de Atitlán al amanecer?
+¿Me regalas un vaso de atol de elote, por favor?
+¿Dónde queda la parada del autobús para Oaxaca?
+¿Cuántos quetzales le debo, señora?
+¿Usted sabe si el mercado de Chichicastenango abre los jueves?
+¿Por qué no me avisaste que venías a Monterrey?
+¿Quieres frijoles negros o refritos con tu desayuno?
+¿Cómo se dice esta palabra en quiché?
+¿Ustedes ya conocen las pirámides de Tikal?
+¿Llegaste bien a Ciudad de México?
+¿A cuánto está el kilo de aguacate hoy?
+¿Te acuerdas de aquella feria en Huehuetenango?
+¿Quién trajo las pupusas para la reunión?
+¿Puedo pagar con pesos o solo con dólares?
+¿Cuándo empieza la clase de computación?
+¿Ya terminaste la tarea de matemáticas?
+¿Hace mucho frío en Quetzaltenango en diciembre?
+¿Vienes con nosotros a la playa de Puerto Escondido?
+¿Le pongo chile a tus tacos o los quieres sin picante?
+¿Sabes manejar en el tráfico de Guadalajara?
+¿Por qué está tan caro el pasaje a Cobán?
+¿Me ayudas a cargar estas cajas a la camioneta?
+¿Cuál es tu comida favorita de Yucatán?
+¿Qué opinas del nuevo proyecto de la escuela?
+¿Hay que llevar suéter para subir al volcán?
+¿Ustedes van a misa el domingo temprano?
+¿Ya viste cuánto creció la ceiba del parque?
+¿Se puede nadar en el río hoy o está crecido?
+¿Quién va a cuidar al chucho mientras viajamos?
+¿Dónde compraste ese huipil tan bonito?
+¿Cuánto se hace de Tegucigalpa a San Salvador?
+¿Ya le llamaste a tu mamá esta semana?
+¿Prefieres café de olla o chocolate caliente?
+¿A qué hora cierran la biblioteca los viernes?
+¿Tienes cambio de cien pesos?
+¿Me prestas tu cuaderno para copiar los apuntes?
+¿Has escuchado cantar al quetzal en la selva?
+¿Quién ganó el partido de anoche?
+¿Vamos a comer elotes al parque central?
+¿En qué colonia vives ahora?
+¿Ya está lista la masa para las tortillas?
+¿Por qué llueve tanto en Escuintla en octubre?
+¿Cuántos estudiantes vinieron a la clase de hoy?
+¿Usted me puede explicar cómo llegar a la terminal?
+¿Te gustaría aprender a programar este año?
+¿Es cierto que en Mérida hace calor todo el año?
+¿Ya mandaste el correo a la directora?
+¿Dónde guardaste las llaves de la casa?
+¿Quieres que te acompañe al doctor mañana?
+¿Cuántos kilómetros hay de McAllen a Reynosa?
+¿Por qué no probamos los jocotes que trajo tu tía?
+¿Sabes si el volcán de Fuego sigue activo?
+¿Ya escogiste la canción para la boda?
+¿Cuándo regresas de Chiapas?
+¿Puedes repetir la pregunta un poco más despacio?
+¿Me puedes decir la hora, por favor?
+¿Qué vamos a cenar esta noche?
+¿Hay chamba para todos en la cosecha de café?
+¿Ya le diste de comer a las gallinas?
+¿Cómo amaneciste hoy, mijo?
+¿Por qué está cerrada la panadería de la esquina?
+¿Cuál camino es más corto para llegar a Xalapa?
+¿Vas a votar en las próximas elecciones?
+¿Ustedes también hablan español en Texas?
+¿Me recomiendas un buen libro para el viaje?
+¿Ya viene el agua o todavía no hay servicio?
+¿A quién le toca lavar los trastes hoy?
+¿Te sabes la letra del himno nacional?
+¿Quieres que pasemos por Puebla de regreso?
+¿Hasta qué hora atiende la farmacia?
+¡Qué bonito está el lago de Atitlán esta mañana!
+¡Ay, se me olvidaron los tamales en el carro!
+¡Bienvenidos a Oaxaca, tierra del mezcal y del mole!
+¡Qué rico huele el café recién tostado!
+¡No manches, ya son las once de la noche!
+¡Qué chilero tu nuevo trabajo, vos!
+¡Feliz cumpleaños, abuelita, que Dios la bendiga!
+¡Cuidado con el perro, que muerde!
+¡Por fin llegamos a Xela después de seis horas!
+¡Qué calor hace hoy en Monterrey!
+¡Ándale, que se nos va el autobús!
+¡Gracias por venir desde tan lejos!
+¡Mira cómo vuela el quetzal sobre la ceiba!
+¡Qué sabrosas están estas pupusas de queso!
+¡Ya basta de tanto ruido, por favor!
+¡Felicidades a todos los graduados de este año!
+¡Qué susto me diste, patojo!
+¡Bendito sea Dios, ya llovió en el campo!
+¡Vámonos a la feria de Huehuetenango!
+¡Esa canción me recuerda a mi pueblo!
+¡Qué buena idea tuviste, compañera!
+¡Arriba los corazones, que todavía hay esperanza!
+¡No te olvides de traer las tortillas!
+¡Qué lindo amanecer sobre los volcanes!
+¡Ojalá que mañana no llueva!
+¡Corre, que empieza la procesión!
+¡Qué grande está la plaza de Ciudad de México!
+¡Me encantó el mole negro de tu mamá!
+¡Ya era hora de que llegaras!
+¡Qué emoción conocer por fin las ruinas de Tikal!
+¡Cállate, que no oigo la radio!
+¡Viva la Independencia de Centroamérica!
+¡Esto sí que es un buen desayuno chapín!
+¡Qué tráfico tan horrible hay en Guadalajara!
+¡Nos vemos el domingo en la iglesia!
+¡Lo logramos, aprobamos el examen!
+¡Qué frío hace en Quetzaltenango por las mañanas!
+¡Fíjate bien antes de cruzar la calle!
+¡Qué alegría verte otra vez, hermano!
+¡Ese chucho no deja de ladrar!
+¡Ay, qué rico está el atol de elote!
+¡Apúrate, que ya cierran el mercado!
+¡Felicidades por tu primer trabajo!
+¡Qué bonitos colores tiene ese huipil!
+¡Ya está lista la comida, vengan a la mesa!
+¡Qué playa tan hermosa la de Puerto Escondido!
+¡No puede ser, se fue la luz otra vez!
+¡Muchas gracias por todo, maestra!
+¡Qué paciencia tienes con los niños!
+¡Cuidado, que el comal está muy caliente!
+¡Qué maravilla de vista desde el volcán!
+¡Échale ganas, que tú puedes!
+¡Ya aprendí a escribir mi primer programa!
+¡Qué ruido hacen los pericos en la mañana!
+¡Gracias a Dios llegamos con bien!
+¡Qué sabor tan especial tiene la cochinita pibil!
+¡Mira qué grande está la luna esta noche!
+¡Ahorita vengo, no se vayan!
+¡Qué buena chamba hiciste con el jardín!
+¡Vamos a bailar marimba en la fiesta!
+¡Qué rápido pasa el tiempo!
+¡Otra vez perdió mi equipo!
+¡Qué tranquilo es el pueblo de Cobán!
+¡Feliz Navidad a toda la familia!
+¡Ponte el suéter, que está haciendo frío!
+¡Qué gusto conocerla, señora!
+¡Sí se puede, compañeros!
+¡Ya llegó la primavera a Chiapas!
+¡Bienvenidos a la clase de transformación digital!
+¡Qué cielo tan azul hay en Mérida!
+¡No te rindas, vas muy bien!
+¡Qué orgullo ver a mis hijos estudiar!
