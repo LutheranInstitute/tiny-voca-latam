@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use tiny-voca-latam, please cite it as below, and also cite tiny-voca and tiny-voca-es."
+title: "tiny-voca-latam: tiny Latin American Spanish TTS in the browser"
+type: software
+authors:
+  - given-names: Yael
+    family-names: Méndez
+    affiliation: "Instituto Luterano Latinoamericano"
+year: 2026
+license: GPL-3.0-or-later
+repository-code: "https://github.com/LutheranInstitute/tiny-voca-latam"
+url: "https://lutheraninstitute.github.io/tiny-voca-latam/web/"
+keywords: [text-to-speech, spanish, latin-american-spanish, es-419, onnx, webassembly, espeak-ng, tiny-voca]
+references:
+  - type: software
+    title: "tiny-voca: a 4.5M-parameter two-voice English text-to-speech model"
+    authors:
+      - given-names: Muhammed
+        family-names: Nazeem
+    license: Apache-2.0
+    url: "https://github.com/n4ze3m/tiny-voca"
+  - type: software
+    title: "tiny-voca-es"
+    authors:
+      - name: "marcosmaceo (stdevMac)"
+    license: Apache-2.0
+    url: "https://huggingface.co/marcosmaceo/tiny-voca-es"

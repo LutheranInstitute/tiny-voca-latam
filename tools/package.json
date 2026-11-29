@@ -1,0 +1,16 @@
+{
+  "name": "tiny-voca-latam-tools",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Node CLI and tests for tiny-voca-latam (LATAM Spanish front end for tiny-voca-es)",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node test.mjs",
+    "samples": "node render.mjs --samples ../samples",
+    "say": "node render.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.22.0"
+  }
+}

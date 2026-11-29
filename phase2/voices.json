@@ -1,0 +1,27 @@
+{
+  "_status": "DRAFT · not designed, not trained. Needs Yael's go-ahead for GPU spend. Format matches stdevMac/tiny-voca voices/es-ES.json ({name: {instruct, text, seed}}) read by scripts/design_voices.py.",
+  "MX-F": {
+    "region": "México · Ciudad de México",
+    "instruct": "Mujer joven de la Ciudad de México, unos treinta años. Voz clara, cálida y amable, de tono medio. Pronunciación mexicana culta y natural, con seseo y yeísmo; la jota suave. Entonación mexicana viva pero sin exagerar, ritmo conversacional. Sin ruido de fondo, estudio seco.",
+    "text": "Buenos días. Me llamo Ximena y doy clases de computación en una escuela de Coyoacán. Antes de empezar, me tomo un café, reviso mis apuntes y les pregunto a mis alumnos cómo amanecieron.",
+    "seed": 20261201
+  },
+  "GT-M": {
+    "region": "Guatemala · Ciudad de Guatemala",
+    "instruct": "Hombre adulto de la Ciudad de Guatemala, unos cuarenta años. Voz grave, serena y cercana, de tono medio-bajo, sin aspereza. Pronunciación guatemalteca clara, con seseo y yeísmo, la erre bien marcada y el voseo natural de Centroamérica. Ritmo pausado, como quien explica algo con paciencia. Sin ruido de fondo, estudio seco.",
+    "text": "Buenas tardes. Me llamo Andrés y trabajo en un taller de bicicletas en la zona uno. Cada mañana abro la persiana, saludo a los vecinos y reviso las llantas antes de que llegue el primer cliente.",
+    "seed": 20261202
+  },
+  "LA-F": {
+    "region": "Latinoamérica · neutro",
+    "instruct": "Mujer adulta, unos treinta y cinco años, con español latinoamericano neutro, como el de un doblaje o un noticiero internacional. Voz clara, firme y cálida, de tono medio. Seseo y yeísmo, sin rasgos marcados de ningún país. Ritmo natural y articulado. Sin ruido de fondo, estudio seco.",
+    "text": "Hola, buenas noches. Hoy vamos a aprender a crear un repositorio y a publicar nuestro primer proyecto. No hace falta saberlo todo: basta con dar el primer paso y pedir ayuda cuando la necesitemos.",
+    "seed": 20261203
+  },
+  "LA-M": {
+    "region": "Latinoamérica · neutro",
+    "instruct": "Hombre adulto, unos cuarenta y cinco años, con español latinoamericano neutro, como el de un locutor de documentales. Voz grave, tranquila y segura, de tono medio-bajo. Seseo y yeísmo, sin rasgos marcados de ningún país. Ritmo pausado y claro. Sin ruido de fondo, estudio seco.",
+    "text": "Buenos días. Les voy a contar cómo funciona una computadora por dentro: la memoria guarda, el procesador calcula y nosotros decidimos qué hacer con el resultado.",
+    "seed": 20261204
+  }
+}

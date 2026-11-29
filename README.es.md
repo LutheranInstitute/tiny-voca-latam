@@ -1,0 +1,107 @@
+# tiny-voca-latam
+
+**Voz pequeña en español latinoamericano que corre en tu navegador.**
+4,5 millones de parámetros, sin servidor, sin cuenta. Hecha sobre [tiny-voca](https://github.com/n4ze3m/tiny-voca)
+y el modelo en español [tiny-voca-es](https://huggingface.co/marcosmaceo/tiny-voca-es).
+
+[English](README.md) · **Demo: <https://lutheraninstitute.github.io/tiny-voca-latam/web/>** · [Hoja de ruta](ROADMAP.md)
+
+> L:// Instituto Luterano Latinoamericano · #opensourceware · *Make something agents want.*
+
+## Qué es
+
+No existía un tiny-voca latinoamericano. El modelo abierto en español, tiny-voca-es, se entrenó
+con castellano de España (voces de Madrid y Valladolid, con *distinción*: "hacemos" con θ).
+tiny-voca-latam conserva ese modelo y cambia lo que se le pide decir:
+
+| regla | cambio | ejemplo |
+| --- | --- | --- |
+| seseo | θ → s | ha**c**emos, **z**apato, **c**inco |
+| yeísmo | ʎ → ʝ | ca**ll**e, **ll**ave |
+| léxico | la *x* mesoamericana | Oaxaca → wa'xaka, Texas → 'texas, Xalapa, Xela → 'ʃela, Mixco → 'miʃko |
+
+Las reglas trabajan sobre los fonemas de eSpeak NG 1.52.0 (la misma versión con que se entrenó el
+modelo) y todo lo que producen ya está en el inventario de 61 símbolos del modelo. El modelo nunca
+recibe un símbolo que no conoce.
+
+```
+"Hola, ¿cómo estás? Hoy hacemos un mundo."
+es-ES : o l a , ¿ k o m o  e s t a s ? oɪ  a θ e m o s  u n  m u n d o .
+es-419: o l a , ¿ k o m o  e s t a s ? oɪ  a s e m o s  u n  m u n d o .
+```
+
+## Límites, con honestidad
+
+- **Fase 1 = voces entrenadas en Madrid con un mapa de pronunciación latinoamericano.** Los
+  sonidos son de Latinoamérica; la entonación, el ritmo y el timbre siguen siendo de las voces de
+  España que aprendió el modelo. Todavía no es una voz mexicana ni guatemalteca.
+- Las voces latinoamericanas de verdad (México, Centroamérica con Guatemala, LATAM neutro) son la
+  [fase 2](ROADMAP.md): planeadas, **no entrenadas**, y requieren un entrenamiento pagado en GPU
+  que aún no está aprobado.
+- Fonemas raros (la ʃ de Xela o Mixco) casi no aparecían en los datos castellanos y pueden sonar más débiles.
+- La demo descarga unos 22 MB la primera vez (el modelo desde Hugging Face y ONNX Runtime desde
+  jsDelivr), solo después de tocar **Activar voz**. El texto nunca sale de tu dispositivo.
+
+## Cómo usarla
+
+**Navegador:** abre la [demo](https://lutheraninstitute.github.io/tiny-voca-latam/web/), toca
+*Activar voz*, escribe y *Hablar*. Cambia entre **es-419 / es-ES** para oír la diferencia.
+
+**En tu página:**
+
+```js
+import { createEspeak } from "./web/espeak/espeak.js";
+import { phonemize } from "./web/latam.js";
+
+const espeak = await createEspeak("./web/espeak/");
+const fonemas = phonemize("Hoy hacemos un mundo.", espeak.phonemize, { accent: "es-419" });
+// fonemas.ids / fonemas.stress → entradas `tokens` / `stress` del ONNX de tiny-voca-es (ver web/worker.js)
+```
+
+**CLI y pruebas en Node** (genera WAV con el mismo eSpeak WASM y onnxruntime-node):
+
+```bash
+cd tools && npm install
+npm test                       # inventario, sin θ, léxico, audio F2/M2 × es-ES/es-419
+node render.mjs --text "Vamos de Oaxaca a Xela." --voice M2 --accent es-419 --out xela.wav
+node render.mjs --samples ../samples
+```
+
+**Voz del æ LAB:** el adaptador `lang=es` está en [`integrations/ae-voice/`](integrations/ae-voice/).
+
+## Verificado (2026-11-29)
+
+- Los archivos del modelo coinciden con su SHA-256 fijado; la tabla de símbolos del modelo es igual a la del front end (61).
+- eSpeak NG en WASM produce exactamente lo mismo que `espeak-ng` 1.52.0 nativo en el corpus de prueba.
+- La salida es-419 de la frase de referencia no tiene θ; el corpus no tiene θ, ni ʎ, ni ids fuera de rango.
+- F2 y M2 leen la frase de referencia en ambos acentos (audio no silencioso y válido).
+
+## Créditos
+
+- **tiny-voca** de Muhammed Nazeem ([n4ze3m](https://github.com/n4ze3m/tiny-voca)), Apache-2.0: la arquitectura y la receta.
+- **tiny-voca-es** de [marcosmaceo](https://huggingface.co/marcosmaceo/tiny-voca-es) /
+  [stdevMac](https://github.com/stdevMac/tiny-voca), Apache-2.0: el modelo en español, el front end y el eSpeak en WASM.
+- **eSpeak NG** ([espeak-ng](https://github.com/espeak-ng/espeak-ng)), GPL-3.0 o posterior.
+- ONNX Runtime (MIT). Frases de Mozilla Common Voice (CC0) para la fase 2.
+
+Sin afiliación ni respaldo de ninguno de ellos. Ver [NOTICE.md](NOTICE.md).
+
+## Licencia
+
+GPL-3.0 o posterior ([LICENSE](LICENSE)), porque la demo incluye eSpeak NG compilado a WebAssembly.
+Los archivos Apache-2.0 incluidos conservan su licencia; el modelo es Apache-2.0 y no se redistribuye aquí.
+
+## Cita
+
+```bibtex
+@software{mendez_tiny_voca_latam_2026,
+  author  = {Méndez, Yael},
+  title   = {tiny-voca-latam: tiny Latin American Spanish TTS in the browser},
+  year    = {2026},
+  url     = {https://github.com/LutheranInstitute/tiny-voca-latam},
+  note    = {Instituto Luterano Latinoamericano. Built on tiny-voca (n4ze3m) and tiny-voca-es (marcosmaceo / stdevMac).}
+}
+```
+
+Cita también [tiny-voca](https://github.com/n4ze3m/tiny-voca) y
+[tiny-voca-es](https://github.com/stdevMac/tiny-voca/blob/main/CITATION.cff).

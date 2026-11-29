@@ -1,0 +1,14 @@
+ok   model symbols == front-end symbols (61)
+     es-ES : <bos> o l a , ¿ k o m o <sp> e s t a s ? oɪ <sp> a θ e m o s <sp> u n <sp> m u n d o . <eos>
+     es-419: <bos> o l a , ¿ k o m o <sp> e s t a s ? oɪ <sp> a s e m o s <sp> u n <sp> m u n d o . <eos>
+ok   reference sentence: es-ES has θ, es-419 has none
+ok   es-419 corpus: ids in inventory, no θ, no ʎ
+ok   lexicon: Oaxaca→wa'xaka, Texas→'texas, Xela→'ʃela, Mixco→'miʃko
+     ../../out/F2-es-ES.wav  4.01 s  peak 0.715  rms 0.1129
+     ../../out/F2-es-419.wav  4.01 s  peak 0.725  rms 0.1153
+     ../../out/M2-es-ES.wav  3.42 s  peak 0.852  rms 0.1021
+     ../../out/M2-es-419.wav  3.49 s  peak 0.852  rms 0.0972
+ok   render F2/M2 × es-ES/es-419 (non-silent, finite)
+ok   WASM eSpeak == native (eSpeak NG text-to-speech: 1.52.0)
+
+all passed

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tiny-voca-latam · voz en español latinoamericano en tu navegador</title>
+<meta name="description" content="Texto a voz en español latinoamericano (seseo y yeísmo) que corre en tu navegador. 4,5 M de parámetros, sin servidor. Basado en tiny-voca y tiny-voca-es.">
+<meta property="og:title" content="tiny-voca-latam">
+<meta property="og:description" content="Voz pequeña en español latinoamericano, en tu navegador. #opensourceware">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://huggingface.co" crossorigin>
+<style>
+  :root { --paper:#f4efe3; --ink:#111; --soft:#5b574e; --line:#111; --y:#f2c230; --b:#2f5fd0; --g:#2f9a5a; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--paper); color:var(--ink); }
+  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 64px; }
+  header { display:flex; align-items:center; gap:14px; border-bottom:1.5px solid var(--line); padding-bottom:14px; }
+  .stack { display:grid; gap:3px; }
+  .stack i { display:block; width:14px; height:14px; border:1.5px solid var(--ink); }
+  .stack i:nth-child(1){background:var(--y)} .stack i:nth-child(2){background:var(--b)} .stack i:nth-child(3){background:var(--g)}
+  h1 { font:800 clamp(28px,6vw,44px)/1 "Arial Narrow", "Roboto Condensed", Impact, sans-serif; letter-spacing:.01em; text-transform:uppercase; margin:0; }
+  .tag { font:600 12px/1.2 ui-monospace, Menlo, monospace; color:var(--soft); margin-top:6px; }
+  p.lead { font-size:18px; margin:22px 0 8px; }
+  .en { color:var(--soft); font-size:14px; margin:0 0 18px; }
+  label { font:700 12px ui-monospace, Menlo, monospace; text-transform:uppercase; letter-spacing:.06em; display:block; margin:18px 0 6px; }
+  textarea { width:100%; min-height:110px; font:18px/1.45 inherit; padding:12px 14px; color:var(--ink);
+             background:#fffdf7; border:1.5px solid var(--line); border-radius:0; resize:vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .seg { display:inline-flex; border:1.5px solid var(--line); }
+  .seg button { border:0; border-right:1.5px solid var(--line); background:transparent; padding:8px 12px; font:600 14px ui-monospace, Menlo, monospace; cursor:pointer; color:var(--ink); }
+  .seg button:last-child { border-right:0; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  .go { border:1.5px solid var(--line); background:var(--y); padding:12px 18px; font:800 15px ui-monospace, Menlo, monospace; text-transform:uppercase; cursor:pointer; color:var(--ink); }
+  .go[disabled] { opacity:.45; cursor:default; }
+  .ghost { background:transparent; }
+  #status { font:13px ui-monospace, Menlo, monospace; color:var(--soft); min-height:1.4em; margin-top:10px; }
+  .bar { height:3px; background:transparent; border:1px solid var(--line); margin-top:6px; }
+  .bar > div { height:100%; width:0; background:var(--ink); transition:width .15s; }
+  pre#phones { white-space:pre-wrap; font:13px/1.5 ui-monospace, Menlo, monospace; background:#fffdf7; border:1.5px dashed var(--line); padding:10px 12px; min-height:3em; }
+  .samples { display:flex; flex-wrap:wrap; gap:6px; }
+  .samples button { border:1px solid var(--line); background:transparent; padding:5px 9px; font:13px inherit; cursor:pointer; color:var(--ink); }
+  section.note { border-top:1.5px solid var(--line); margin-top:30px; padding-top:12px; font-size:14px; }
+  section.note h2 { font:800 14px ui-monospace, Menlo, monospace; text-transform:uppercase; margin:16px 0 6px; }
+  table { border-collapse:collapse; font:13px ui-monospace, Menlo, monospace; }
+  td,th { border:1px solid var(--line); padding:4px 8px; text-align:left; }
+  footer { margin-top:34px; border-top:1.5px solid var(--line); padding-top:10px; font:12px ui-monospace, Menlo, monospace; color:var(--soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  a { color:var(--ink); }
+  .prompt::before { content:">_ "; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <h1>tiny-voca-latam</h1>
+      <div class="tag">VOZ PEQUEÑA · ESPAÑOL LATINOAMERICANO · EN TU NAVEGADOR</div>
+    </div>
+  </header>
+
+  <p class="lead">Escribe en español y escúchalo con <strong>seseo</strong> y <strong>yeísmo</strong>, como se habla en Latinoamérica.
+    El modelo (4,5 M de parámetros) corre aquí, en tu equipo. No hay servidor.</p>
+  <p class="en" lang="en">Tiny Latin American Spanish text-to-speech that runs in your browser. Phase 1: Madrid-trained voices with a LATAM pronunciation map.</p>
+
+  <label for="text">Texto</label>
+  <textarea id="text" spellcheck="false">Hola, ¿cómo estás? Hoy hacemos un mundo.</textarea>
+  <div class="samples" id="samples" aria-label="ejemplos"></div>
+
+  <label>Voz</label>
+  <div class="row">
+    <div class="seg" id="voice">
+      <button data-v="0" aria-pressed="true">F2</button>
+      <button data-v="1" aria-pressed="false">M2</button>
+    </div>
+    <div class="seg" id="accent" title="es-419 = español latinoamericano; es-ES = castellano (como fue entrenado el modelo)">
+      <button data-a="es-419" aria-pressed="true">es-419 · LATAM</button>
+      <button data-a="es-ES" aria-pressed="false">es-ES · Madrid</button>
+    </div>
+    <div class="seg" id="speed">
+      <button data-s="0.9" aria-pressed="false">lento</button>
+      <button data-s="1" aria-pressed="true">normal</button>
+      <button data-s="1.15" aria-pressed="false">rápido</button>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:20px">
+    <button class="go" id="enable">Activar voz · 22 MB</button>
+    <button class="go" id="speak" disabled>Hablar</button>
+    <button class="go ghost" id="stop" disabled>Parar</button>
+    <a id="download" class="go ghost" style="text-decoration:none; display:none" download="tiny-voca-latam.wav">WAV</a>
+  </div>
+  <div id="status">La voz no se descarga hasta que la actives.</div>
+  <div class="bar"><div id="progress"></div></div>
+
+  <label>Fonemas que recibe el modelo</label>
+  <pre id="phones"></pre>
+
+  <section class="note">
+    <h2>Qué hace</h2>
+    <p>Usa el modelo abierto <a href="https://huggingface.co/marcosmaceo/tiny-voca-es">tiny-voca-es</a> (Apache-2.0), entrenado con voces de Madrid y Valladolid,
+      y le cambia la pronunciación antes de hablar:</p>
+    <table>
+      <tr><th>regla</th><th>cambio</th><th>ejemplo</th></tr>
+      <tr><td>seseo</td><td>θ → s</td><td>ha<b>c</b>emos, <b>z</b>apato, <b>c</b>inco</td></tr>
+      <tr><td>yeísmo</td><td>ʎ → ʝ</td><td>ca<b>ll</b>e, <b>ll</b>ave</td></tr>
+      <tr><td>léxico</td><td>x → j / sh</td><td>Oaxaca, Texas, Xalapa, Xela, Mixco</td></tr>
+    </table>
+    <h2>Límites honestos</h2>
+    <p>Fase 1: la <em>pronunciación</em> es latinoamericana; la <em>entonación</em> y el timbre siguen siendo de España, porque así se entrenó el modelo.
+      Las voces nativas (México, Centroamérica con Guatemala, LATAM neutral) son la fase 2 y aún no están entrenadas.</p>
+    <h2>Privacidad</h2>
+    <p>El texto nunca sale de tu navegador. Al activar la voz se descargan el modelo desde Hugging Face (revisión fija, verificado con SHA-256)
+      y ONNX Runtime Web desde jsDelivr; eSpeak NG viene con esta página.</p>
+  </section>
+
+  <footer>
+    <span class="prompt">L:// Instituto Luterano Latinoamericano · #opensourceware</span>
+    <span><a href="https://github.com/LutheranInstitute/tiny-voca-latam">código (GPL-3.0)</a> ·
+      <a href="https://github.com/n4ze3m/tiny-voca">tiny-voca</a> ·
+      <a href="https://github.com/stdevMac/tiny-voca">tiny-voca-es</a> ·
+      <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a></span>
+  </footer>
+</main>
+
+<script src="./vendor/tiny-voca-es/player.js"></script>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const SAMPLES = [
+  "Hola, ¿cómo estás? Hoy hacemos un mundo.",
+  "La calle de la plaza tiene cinco zapaterías y una llave perdida.",
+  "Desde Xela hasta Mixco sopla el Xocomil.",
+  "Vamos de Oaxaca a Texas, pasando por Xalapa.",
+  "La inteligencia es por gracia de Dios. Por gracia es dado.",
+];
+for (const s of SAMPLES) {
+  const b = document.createElement("button");
+  b.textContent = s.length > 34 ? s.slice(0, 32) + "…" : s;
+  b.title = s;
+  b.onclick = () => { $("text").value = s; };
+  $("samples").append(b);
+}
+
+const state = { voice: 0, accent: "es-419", speed: 1, ready: false, id: 0 };
+function seg(id, key, attr, cast = (x) => x) {
+  $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of $(id).children) x.setAttribute("aria-pressed", String(x === b));
+    state[key] = cast(b.dataset[attr]);
+  });
+}
+seg("voice", "voice", "v", Number); seg("accent", "accent", "a"); seg("speed", "speed", "s", Number);
+
+const setStatus = (text, p) => { $("status").textContent = text; $("progress").style.width = p == null ? "0" : `${Math.round(p * 100)}%`; };
+
+let worker = null, context = null, player = null, lastUrl = null;
+
+$("enable").onclick = () => {
+  if (worker) return;
+  $("enable").disabled = true;
+  context = new (window.AudioContext || window.webkitAudioContext)();
+  player = livePlayer(context, () => { $("stop").disabled = !player.playing; });
+  worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
+  worker.onerror = (e) => {
+    setStatus("Error: no se pudo iniciar la voz" + (e && e.message ? ` (${e.message})` : "") + ". Revisa la conexión y vuelve a intentar.", null);
+    worker.terminate(); worker = null; $("enable").disabled = false;
+  };
+  worker.onmessage = ({ data }) => {
+    if (data.type === "status") setStatus(data.text, data.progress);
+    else if (data.type === "ready") {
+      state.ready = true; $("speak").disabled = false; $("enable").textContent = "Voz activada";
+      setStatus(`Listo · eSpeak NG ${data.espeak} · ${data.voices.join(" / ")} · ${data.sampleRate / 1000} kHz`, null);
+    } else if (data.type === "sentence" && data.id === state.id) {
+      player.add(data.audio, data.sampleRate);
+      $("phones").textContent += data.phonemes + "\n";
+      setStatus(`Frase ${data.index + 1} de ${data.total}`, (data.index + 1) / data.total);
+    } else if (data.type === "done" && data.id === state.id) {
+      player.end();
+      $("speak").disabled = false;
+      setStatus(`Hecho en ${(data.totalTime / 1000).toFixed(2)} s · ${(data.audio.length / data.sampleRate).toFixed(1)} s de audio`, null);
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(new Blob([toWav(data.audio, data.sampleRate)], { type: "audio/wav" }));
+      $("download").href = lastUrl; $("download").style.display = "";
+    } else if (data.type === "error") {
+      $("speak").disabled = !state.ready; $("enable").disabled = state.ready;
+      if (!state.ready) { worker.terminate(); worker = null; $("enable").disabled = false; }
+      setStatus((data.plain ? "" : "Error: ") + data.message, null);
+    }
+  };
+  setStatus("Descargando la voz…", 0);
+  worker.postMessage({ type: "load" });
+};
+
+$("speak").onclick = () => {
+  const text = $("text").value.trim(); if (!text || !state.ready) return;
+  state.id += 1; $("phones").textContent = ""; $("speak").disabled = true; $("download").style.display = "none";
+  player.begin();
+  worker.postMessage({ type: "speak", id: state.id, text, voice: state.voice, speed: state.speed, accent: state.accent });
+};
+$("stop").onclick = () => { player && player.stop(); $("speak").disabled = !state.ready; };
+
+function toWav(samples, rate) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
+  return buf;
+}
+</script>
+</body>
+</html>
