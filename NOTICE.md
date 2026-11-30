@@ -24,6 +24,12 @@ This project is not affiliated with or endorsed by the authors listed below. #op
 | tiny-voca (stdevMac fork) code, eSpeak NG 1.52.0 source | **not in this repo**; cloned/built by the notebook | Apache-2.0; GPL-3.0-or-later | stdevMac/tiny-voca `a4bf2bd979fc40b1bd7e34e13c0164db627d14ec`; espeak-ng tag `1.52.0` |
 | Whisper `small` (CTranslate2 conversion), wav2vec2 phoneme aligner | **not in this repo**; downloaded at run time by the notebook / upstream | MIT (`Systran/faster-whisper-small`); Apache-2.0 (`facebook/wav2vec2-lv-60-espeak-cv-ft`) | Hugging Face |
 
+## Evaluated, not used
+
+| component | why not |
+| --- | --- |
+| Piper voice `es_MX-ald-medium` ([rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) @ `7d1912925c997866f80a3948d2122926c87a6058`) and its dataset [rmcpantoja/Ald_Mexican_Spanish_speech_dataset](https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset) (Unlicense) | the speaker's consent is not documented; Piper's [COMMERCIAL_USE.md](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) flags the dataset as one "whose uploader may not hold the rights". Nothing from it is in this repo or loaded by the demo. See [ROADMAP](ROADMAP.md). |
+
 ## Pinned SHA-256
 
 Model files (checked by `web/model.js` in the browser and by `tools/` in Node before use):

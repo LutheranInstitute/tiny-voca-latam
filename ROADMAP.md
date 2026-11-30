@@ -29,6 +29,17 @@
 Rules: *Ninguna voz se clona sin permiso de la persona.* OpenSLR voices are pretraining only and are not published as
 selectable voices. Weights trained on OpenSLR (CC BY-SA 4.0) or on CC BY-SA recordings are released under CC BY-SA 4.0.
 
+### Evaluated and set aside · Piper `es_MX-ald` (2026-11-29)
+
+A ready-made native Mexican male voice, Piper's [`es_MX-ald-medium`](https://huggingface.co/rhasspy/piper-voices/tree/7d1912925c997866f80a3948d2122926c87a6058/es/es_MX/ald/medium),
+was tested and **is not used**, by Yael's decision: *Ninguna voz se clona sin permiso de la persona.*
+Its dataset, [rmcpantoja/Ald_Mexican_Spanish_speech_dataset](https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset)
+(Unlicense, "Speaker: Aldo", 535 clips, 1:33:15), does not document the speaker's consent, and Piper's own
+[COMMERCIAL_USE.md](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) lists it under
+"datasets whose uploader may not hold the rights" (the recordings look like vlog audio). A public question about it is
+[still unanswered](https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset/discussions/3).
+Not shipped, not used for fine-tuning. The native Mexican voice will be our own, recorded with consent in `lab/grabar`.
+
 ### Paid route (optional, not approved) · synthetic teacher voices
 
 The plan below spends money on a rented GPU and needs Yael's explicit go-ahead first. It stays as an alternative.
