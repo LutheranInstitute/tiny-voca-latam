@@ -31,6 +31,37 @@ es-ES : o l a , ¿ k o m o  e s t a s ? oɪ  a θ e m o s  u n  m u n d o .
 es-419: o l a , ¿ k o m o  e s t a s ? oɪ  a s e m o s  u n  m u n d o .
 ```
 
+## Voces de novo · æ-F1 y æ-M1
+
+Dos **voces sintéticas que no pertenecen a ninguna persona**, hechas sin grabar ni clonar a nadie
+(*Ninguna voz se clona sin permiso de la persona*). Salen solo de lo que ya está dentro de
+tiny-voca-es: sus dos voces propias, F2 y M2, que a su vez se diseñaron a partir de descripciones
+de texto (Qwen3-TTS VoiceDesign) y no son grabaciones de personas reales (ver la ficha del modelo).
+
+| voz | receta (`voices/denovo/`) | tono mediano | voz propia más cercana, similitud de hablante\* | CER Whisper-base\*\* |
+| --- | --- | ---: | ---: | ---: |
+| **æ-F1 · voz de novo (mujer)** | [`ae-F1.json`](voices/denovo/ae-F1.json): 0,75 F2 + 0,25 M2, desplazamiento 2,0 en la tabla de tramas, semilla 312 | 224 Hz | F2 0,785 (0,807 con el mismo tono) | 0,093 |
+| **æ-M1 · voz de novo (hombre)** | [`ae-M1.json`](voices/denovo/ae-M1.json): 0,25 F2 + 0,75 M2, desplazamiento 1,9, semilla 412, velocidad 0,95 | 121 Hz | M2 0,769 (0,798 con el mismo tono) | 0,090 |
+
+\* coseno de resemblyzer (GE2E) sobre 6 frases; F2 vs M2 = 0,59, la misma voz dos veces ≈ 0,99; umbral de casi-duplicado
+0,85 (criterio propio). \*\* F2 0,048 y M2 0,032 en las mismas frases. **Todavía nadie las ha escuchado con el oído.**
+
+**Cómo.** El modelo elige la voz con dos tablas de vectores, `model.voices.weight` (codificador de fonemas) y
+`model.frame_voices.weight` (tono, energía y onda por trama), de 2 × 192. Una voz de novo es una fila más en cada una:
+una mezcla ponderada de las filas de F2 y M2 y, en la tabla de tramas, un desplazamiento en una dirección ortogonal a
+ambas (con semilla, reproducible). [`tools/denovo.py`](tools/denovo.py) construye las filas, las revisa y escribe la receta
+JSON con las filas y su SHA-256. El navegador ([`web/denovo.js`](web/denovo.js)) añade las dos filas al modelo fijado y
+verificado, en memoria: **no se descarga ni se redistribuye otro modelo**. Node hace lo mismo.
+
+```bash
+python tools/denovo.py build && python tools/denovo.py check   # las filas se regeneran; las de trama, lejos de F2/M2
+python tools/denovo.py audio                                   # control de similitud de hablante + Whisper (CPU)
+node tools/render.mjs --voice ae-F1 --text "¿A qué hora sale la camioneta para Xela?" --out xela.wav
+```
+
+**Licencia.** Las filas derivan de los pesos de tiny-voca-es (Apache-2.0); las recetas y el código son GPL-3.0 o posterior.
+Los nombres «æ-F1» / «æ-M1» son provisionales: se pueden cambiar.
+
 ## Límites, con honestidad
 
 - **Fase 1 = voces entrenadas en Madrid con un mapa de pronunciación latinoamericano.** Los
@@ -64,7 +95,7 @@ const fonemas = phonemize("Hoy hacemos un mundo.", espeak.phonemize, { accent: "
 
 ```bash
 cd tools && npm install
-npm test                       # inventario, sin θ, léxico, audio F2/M2 × es-ES/es-419
+npm test                       # inventario, sin θ, léxico, audio F2/M2 × es-ES/es-419, æ-F1/æ-M1
 node render.mjs --text "Vamos de Oaxaca a Xela." --voice M2 --accent es-419 --out xela.wav
 node render.mjs --samples ../samples
 ```
@@ -81,6 +112,8 @@ No se sube nada. *Ninguna voz se clona sin permiso de la persona.* Entrenamiento
 - eSpeak NG en WASM produce exactamente lo mismo que `espeak-ng` 1.52.0 nativo en el corpus de prueba.
 - La salida es-419 de la frase de referencia no tiene θ; el corpus no tiene θ, ni ʎ, ni ids fuera de rango.
 - F2 y M2 leen la frase de referencia en ambos acentos (audio no silencioso y válido).
+- æ-F1 y æ-M1 (2026-11-30): las filas se regeneran bit a bit; Python, Node y Chromium sin interfaz dan audio de la misma
+  duración con correlación ≈ 0,98 (el modelo sortea ruido dentro del grafo, así que nunca es idéntico).
 
 ## Créditos
 

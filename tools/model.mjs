@@ -13,6 +13,7 @@ export const WEB = path.join(ROOT, "web");
 // Pinned in web/model.js too; keep the two the same (tests compare them).
 export { MODEL } from "../web/model.js";
 import { MODEL } from "../web/model.js";
+import { addVoices, checkRecipe, DENOVO_IDS } from "../web/denovo.js";
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -38,17 +39,36 @@ export async function loadModelFiles(cacheDir = process.env.TINY_VOCA_CACHE || p
   return { onnx: out.onnx, config: JSON.parse(new TextDecoder().decode(out.config)) };
 }
 
+/** The de novo voice recipes (voices/denovo/*.json), checked against the pinned model and their row SHA-256. */
+export async function loadDenovo() {
+  const digest = async (bytes) => createHash("sha256").update(bytes).digest();
+  const list = [];
+  for (const id of DENOVO_IDS) {
+    const recipe = JSON.parse(await readFile(path.join(ROOT, "voices", "denovo", `${id}.json`), "utf8"));
+    list.push(await checkRecipe(recipe, MODEL, digest));
+  }
+  return list;
+}
+
+/** Model bytes with the de novo voices appended (ids 2, 3, …), plus the voice table name → {index, prosody}. */
+export async function withDenovo(onnx) {
+  const recipes = await loadDenovo();
+  const voices = { F2: { index: 0 }, M2: { index: 1 } };
+  recipes.forEach((r, i) => { voices[r.id] = { index: 2 + i, prosody: r.prosody, label: r.label }; });
+  return { onnx: addVoices(onnx, recipes), voices, recipes };
+}
+
 export async function createSession(onnx) {
   const ort = await import("onnxruntime-node");
   const session = await ort.InferenceSession.create(onnx);
-  const run = async (phones, voice, speed = 1) => {
+  const run = async (phones, voice, speed = 1, prosody = {}) => {
     const n = phones.ids.length;
     const int = (values) => new ort.Tensor("int64", BigInt64Array.from(values.map(BigInt)), [1, n]);
     const f = (v) => new ort.Tensor("float32", Float32Array.from([v]), [1]);
     const output = await session.run({
       tokens: int(phones.ids), stress: int(phones.stress),
       voice: new ort.Tensor("int64", BigInt64Array.from([BigInt(voice)]), [1]),
-      speed: f(speed), pitch_shift: f(0), pitch_range: f(1),
+      speed: f(speed * (prosody.speed ?? 1)), pitch_shift: f(prosody.pitch_shift ?? 0), pitch_range: f(prosody.pitch_range ?? 1),
     });
     return output.audio.data;
   };

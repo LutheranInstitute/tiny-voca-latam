@@ -31,6 +31,8 @@
   .seg button { border:0; border-right:1.5px solid var(--line); background:transparent; padding:8px 12px; font:600 14px ui-monospace, Menlo, monospace; cursor:pointer; color:var(--ink); }
   .seg button:last-child { border-right:0; }
   .seg button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  #voice { flex-wrap:wrap; }
+  .seg button:disabled { opacity:.4; cursor:not-allowed; }
   .go { border:1.5px solid var(--line); background:var(--y); padding:12px 18px; font:800 15px ui-monospace, Menlo, monospace; text-transform:uppercase; cursor:pointer; color:var(--ink); }
   .go[disabled] { opacity:.45; cursor:default; }
   .ghost { background:transparent; }
@@ -72,6 +74,8 @@
     <div class="seg" id="voice">
       <button data-v="0" aria-pressed="true">F2</button>
       <button data-v="1" aria-pressed="false">M2</button>
+      <button data-v="2" aria-pressed="false" class="denovo" title="Voz sintética de novo: no es de ninguna persona">æ-F1 · voz de novo (mujer)</button>
+      <button data-v="3" aria-pressed="false" class="denovo" title="Voz sintética de novo: no es de ninguna persona">æ-M1 · voz de novo (hombre)</button>
     </div>
     <div class="seg" id="accent" title="es-419 = español latinoamericano; es-ES = castellano (como fue entrenado el modelo)">
       <button data-a="es-419" aria-pressed="true">es-419 · LATAM</button>
@@ -106,6 +110,14 @@
       <tr><td>yeísmo</td><td>ʎ → ʝ</td><td>ca<b>ll</b>e, <b>ll</b>ave</td></tr>
       <tr><td>léxico</td><td>x → j / sh</td><td>Oaxaca, Texas, Xalapa, Xela, Mixco</td></tr>
     </table>
+    <h2>Voces de novo · æ-F1 y æ-M1</h2>
+    <p>Son voces <em>sintéticas</em> que no pertenecen a ninguna persona: no se grabó ni se clonó a nadie.
+      Se hicieron solo con las dos voces sintéticas que ya trae el modelo (F2 y M2, diseñadas desde un texto),
+      mezclando sus vectores de voz y moviéndolos en una dirección nueva, con una receta fija y abierta
+      (<a href="https://github.com/LutheranInstitute/tiny-voca-latam/tree/main/voices/denovo">voices/denovo</a>).
+      El navegador añade esas dos filas al modelo verificado; no se descarga otro modelo.
+      <span lang="en">Synthetic voices that belong to no one, derived only from the model's built-in synthetic voices.</span></p>
+    <p>«Ninguna voz se clona sin permiso de la persona.»</p>
     <h2>Límites honestos</h2>
     <p>Fase 1: la <em>pronunciación</em> es latinoamericana; la <em>entonación</em> y el timbre siguen siendo de España, porque así se entrenó el modelo.
       Las voces nativas (México, Centroamérica con Guatemala, LATAM neutral) son la fase 2 y aún no están entrenadas.</p>
@@ -169,6 +181,7 @@ $("enable").onclick = () => {
     if (data.type === "status") setStatus(data.text, data.progress);
     else if (data.type === "ready") {
       state.ready = true; $("speak").disabled = false; $("enable").textContent = "Voz activada";
+      if (!data.denovo) for (const b of document.querySelectorAll("#voice .denovo")) { b.disabled = true; b.title = "no disponible"; if (state.voice >= 2 && b.getAttribute("aria-pressed") === "true") { b.setAttribute("aria-pressed", "false"); $("voice").children[0].setAttribute("aria-pressed", "true"); state.voice = 0; } }
       setStatus(`Listo · eSpeak NG ${data.espeak} · ${data.voices.join(" / ")} · ${data.sampleRate / 1000} kHz`, null);
     } else if (data.type === "sentence" && data.id === state.id) {
       player.add(data.audio, data.sampleRate);

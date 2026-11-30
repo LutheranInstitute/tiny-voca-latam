@@ -6,9 +6,12 @@
 //   - the model is the revision pinned in web/model.js and every file is
 //     checked with SHA-256 before use (also when it comes from the cache);
 //   - nothing is downloaded until the page sends {type: "load"} (after a tap);
-//   - Spanish messages kept, cache renamed "tiny-voca-latam".
+//   - Spanish messages kept, cache renamed "tiny-voca-latam";
+//   - de novo voices æ-F1 / æ-M1 (voices/denovo/*.json, see web/denovo.js): their
+//     embedding rows are appended to the verified model in memory, and each
+//     recipe's prosody (pitch_shift, pitch_range, speed) is applied per voice.
 //
-// Messages in:  {type:"load"} · {type:"speak", id, text, voice, speed, accent}
+// Messages in:  {type:"load"} · {type:"speak", id, text, voice, speed, accent}  (voice = index: 0 F2, 1 M2, 2 æ-F1, 3 æ-M1)
 // Messages out: status · ready · sentence · done · error
 // SPDX-License-Identifier: GPL-3.0-or-later (this adaptation); original parts Apache-2.0.
 
@@ -17,6 +20,7 @@ import { createEspeak } from "./espeak/espeak.js";
 import { NothingToPronounce, phonemize, SYMBOLS } from "./latam.js";
 import { finished, sentences, shorter } from "./vendor/tiny-voca-es/sentences.js";
 import { MODEL } from "./model.js";
+import { addVoices, checkRecipe, DENOVO_IDS } from "./denovo.js";
 
 const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 const ONLY_SPANISH = "tiny-voca-latam solo lee español por ahora.";
@@ -24,6 +28,7 @@ const PEAK = 0.99;
 const CACHE = "tiny-voca-latam";
 
 let espeak, session, config;
+let voices = [{ id: "F2", label: "F2" }, { id: "M2", label: "M2" }];
 
 const status = (text, progress) => postMessage({ type: "status", text, progress });
 
@@ -91,21 +96,38 @@ async function loadModel() {
   const json = await pinned(MODEL.files.config, "Descargando la configuración");
   config = JSON.parse(new TextDecoder().decode(json));
   if (JSON.stringify(config.symbols) !== JSON.stringify(SYMBOLS)) throw new Error("los símbolos del modelo no coinciden con el front end");
-  const bytes = await pinned(MODEL.files.onnx, "Descargando el modelo (21 MB)");
+  const [bytes, recipes] = await Promise.all([pinned(MODEL.files.onnx, "Descargando el modelo (21 MB)"), loadDenovo()]);
   status("Iniciando el modelo");
   ort.env.wasm.wasmPaths = ORT;
   ort.env.wasm.numThreads = 1;
-  session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+  session = await ort.InferenceSession.create(recipes.length ? addVoices(bytes, recipes) : bytes, { executionProviders: ["wasm"] });
+  voices = [...voices.slice(0, 2), ...recipes.map((r) => ({ id: r.id, label: r.label, prosody: r.prosody }))];
+}
+
+// De novo voice recipes (small JSON in this repo), checked against the pinned model and their own row SHA-256.
+// If one cannot be loaded the demo keeps working with F2 and M2.
+async function loadDenovo() {
+  const digest = (bytes) => crypto.subtle.digest("SHA-256", bytes);
+  try {
+    return await Promise.all(DENOVO_IDS.map(async (id) => {
+      const recipe = await (await get(new URL(`../voices/denovo/${id}.json`, import.meta.url).href)).json();
+      return checkRecipe(recipe, MODEL, digest);
+    }));
+  } catch (error) {
+    console.warn("voces de novo no disponibles:", error);
+    return [];
+  }
 }
 
 async function synthesize(phones, voice, speed) {
   const count = phones.ids.length;
+  const prosody = (voices[voice] && voices[voice].prosody) || {};
   const integers = (values) => new ort.Tensor("int64", BigInt64Array.from(values.map(BigInt)), [1, count]);
   const scalar = (value) => new ort.Tensor("float32", Float32Array.from([value]), [1]);
   const output = await session.run({
     tokens: integers(phones.ids), stress: integers(phones.stress),
     voice: new ort.Tensor("int64", BigInt64Array.from([BigInt(voice)]), [1]),
-    speed: scalar(speed), pitch_shift: scalar(0), pitch_range: scalar(1),
+    speed: scalar(speed * (prosody.speed ?? 1)), pitch_shift: scalar(prosody.pitch_shift ?? 0), pitch_range: scalar(prosody.pitch_range ?? 1),
   });
   let frames = 0;
   for (const value of output.durations.data) frames += Number(value);
@@ -134,6 +156,7 @@ async function read(piece, voice, speed, accent) {
 }
 
 async function speak({ id, text, voice, speed, accent }) {
+  if (!voices[voice]) throw new Error(`voz ${voice} no disponible`);
   const started = performance.now();
   const list = sentences(finished(text));
   const parts = [], spoken = [];
@@ -160,7 +183,7 @@ onmessage = async ({ data }) => {
   try {
     if (data.type === "load") {
       await Promise.all([loadFrontEnd(), loadModel()]);
-      postMessage({ type: "ready", voices: config.voices, sampleRate: config.sample_rate, espeak: espeak.version });
+      postMessage({ type: "ready", voices: voices.map((v) => v.id.replace("ae-", "æ-")), denovo: voices.length - 2, sampleRate: config.sample_rate, espeak: espeak.version });
     } else if (data.type === "speak") {
       await speak(data);
     }

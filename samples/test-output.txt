@@ -4,11 +4,14 @@ ok   model symbols == front-end symbols (61)
 ok   reference sentence: es-ES has θ, es-419 has none
 ok   es-419 corpus: ids in inventory, no θ, no ʎ
 ok   lexicon: Oaxaca→wa'xaka, Texas→'texas, Xela→'ʃela, Mixco→'miʃko
-     ../../out/F2-es-ES.wav  4.01 s  peak 0.715  rms 0.1129
-     ../../out/F2-es-419.wav  4.01 s  peak 0.725  rms 0.1153
-     ../../out/M2-es-ES.wav  3.42 s  peak 0.852  rms 0.1021
-     ../../out/M2-es-419.wav  3.49 s  peak 0.852  rms 0.0972
+     ../../out/F2-es-ES.wav  4.01 s  peak 0.723  rms 0.1131
+     ../../out/F2-es-419.wav  4.01 s  peak 0.744  rms 0.1157
+     ../../out/M2-es-ES.wav  3.42 s  peak 0.874  rms 0.1022
+     ../../out/M2-es-419.wav  3.49 s  peak 0.864  rms 0.0973
 ok   render F2/M2 × es-ES/es-419 (non-silent, finite)
-ok   WASM eSpeak == native (eSpeak NG text-to-speech: 1.52.0)
+     ../../out/ae-F1.wav  6.77 s  rms 0.1273
+     ../../out/ae-M1.wav  6.67 s  rms 0.0926
+ok   de novo voices ae-F1 / ae-M1 (recipes verified, non-silent, finite)
+skip WASM vs native eSpeak (espeak-ng not on PATH)
 
 all passed

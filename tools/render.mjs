@@ -3,6 +3,7 @@
 //
 //   node tools/render.mjs --text "Hola, ¿cómo estás?" --voice F2 --accent es-419 --out hola.wav
 //   node tools/render.mjs --samples out/         # the 4 reference samples (F2/M2 × es-ES/es-419)
+//   node tools/render.mjs --voice ae-F1 --out ae-F1.wav   # de novo voices: ae-F1, ae-M1 (voices/denovo/)
 //
 // Phonemes come from the same eSpeak NG 1.52.0 WebAssembly build the web demo
 // uses (web/espeak), so Node and the browser read text identically.
@@ -11,7 +12,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createEspeak } from "../web/espeak/espeak.js";
 import { LATAM, phonemize } from "../web/latam.js";
-import { createSession, loadModelFiles, MODEL, WEB, wav } from "./model.mjs";
+import { createSession, loadModelFiles, MODEL, WEB, wav, withDenovo } from "./model.mjs";
 
 export const SAMPLE_TEXT = "Hola, ¿cómo estás? Hoy hacemos un mundo.";
 
@@ -29,14 +30,17 @@ function args(argv) {
 export async function renderer() {
   const espeak = await createEspeak(path.join(WEB, "espeak"));
   if (espeak.version !== MODEL.espeakVersion) throw new Error(`eSpeak NG ${espeak.version}, model needs ${MODEL.espeakVersion}`);
-  const { onnx, config } = await loadModelFiles();
+  const { onnx: pinned, config } = await loadModelFiles();
+  const { onnx, voices } = await withDenovo(pinned);
   const session = await createSession(onnx);
   return {
-    espeak, config,
+    espeak, config, voices,
     phones: (text, accent) => phonemize(text, espeak.phonemize, { accent }),
     async render(text, voice, accent, speed = 1) {
       const phones = phonemize(text, espeak.phonemize, { accent });
-      const audio = await session.run(phones, MODEL.voices[voice], speed);
+      const v = voices[voice];
+      if (!v) throw new Error(`unknown voice ${voice} (${Object.keys(voices).join(", ")})`);
+      const audio = await session.run(phones, v.index, speed, v.prosody);
       return { phones, audio, bytes: wav(audio, config.sample_rate) };
     },
   };

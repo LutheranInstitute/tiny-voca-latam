@@ -5,7 +5,8 @@
 //   3. every emitted id is inside the inventory, on a stress corpus
 //   4. the lexicon rewrites land on the phones we expect
 //   5. renders F2/M2 × es-ES/es-419 and checks the audio is non-silent and finite
-//   6. (optional) the WASM eSpeak equals a native espeak-ng 1.52.0 on PATH
+//   6. de novo voices æ-F1 / æ-M1: recipe rows land in the patched model; renders are non-silent and finite
+//   7. (optional) the WASM eSpeak equals a native espeak-ng 1.52.0 on PATH
 // SPDX-License-Identifier: GPL-3.0-or-later
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -13,6 +14,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { LATAM, SYMBOLS } from "../web/latam.js";
 import { renderer, SAMPLE_TEXT } from "./render.mjs";
+import { wav } from "./model.mjs";
 
 const outDir = process.env.OUT || path.join(process.cwd(), "out");
 let failures = 0;
@@ -78,6 +80,22 @@ await check("render F2/M2 × es-ES/es-419 (non-silent, finite)", async () => {
     const file = path.join(outDir, `${voice}-${accent}.wav`);
     await writeFile(file, bytes);
     console.log(`     ${file}  ${secs.toFixed(2)} s  peak ${peak.toFixed(3)}  rms ${rms.toFixed(4)}`);
+  }
+});
+
+await check("de novo voices ae-F1 / ae-M1 (recipes verified, non-silent, finite)", async () => {
+  assert.deepEqual(Object.keys(r.voices), ["F2", "M2", "ae-F1", "ae-M1"]);
+  for (const voice of ["ae-F1", "ae-M1"]) {
+    let audio = [];
+    for (const text of [SAMPLE_TEXT, "¿A qué hora sale la camioneta para Xela?"]) audio = audio.concat(Array.from((await r.render(text, voice, LATAM)).audio));
+    let sum = 0;
+    for (const v of audio) { assert.ok(Number.isFinite(v)); sum += v * v; }
+    const rms = Math.sqrt(sum / audio.length), secs = audio.length / r.config.sample_rate;
+    assert.ok(secs > 3 && secs < 15, `duration ${secs}`);
+    assert.ok(rms > 0.005, `rms ${rms}`);
+    const file = path.join(outDir, `${voice}.wav`);
+    await writeFile(file, wav(Float32Array.from(audio), r.config.sample_rate));
+    console.log(`     ${file}  ${secs.toFixed(2)} s  rms ${rms.toFixed(4)}`);
   }
 });
 

@@ -14,6 +14,7 @@ This project is not affiliated with or endorsed by the authors listed below. #op
 | Spanish text front end (`frontend.js`), sentence splitter (`sentences.js`), audio player (`player.js`) | `web/vendor/tiny-voca-es/` | Apache-2.0 ([`web/vendor/tiny-voca-es/LICENSE-Apache-2.0.txt`](web/vendor/tiny-voca-es/LICENSE-Apache-2.0.txt)) | stdevMac/tiny-voca `site/` at commit `a4bf2bd979fc40b1bd7e34e13c0164db627d14ec`, copied unmodified |
 | Web worker (`worker.js`) | `web/` | Apache-2.0 original, modifications GPL-3.0-or-later | adapted from stdevMac/tiny-voca `site/worker.js` at `a4bf2bd`; changes listed in the file header |
 | **tiny-voca-es** model (`tiny-voca-es.onnx`, `tiny-voca-es.json`) | **not in this repo**; downloaded at run time after a tap | Apache-2.0 | Hugging Face `marcosmaceo/tiny-voca-es`, revision `9898eaef9b245d7a5240156eed919ee1bd2a9b84` |
+| De novo voices æ-F1, æ-M1 (embedding rows + recipes) | `voices/denovo/`, built by `tools/denovo.py`, applied by `web/denovo.js` | rows derived from tiny-voca-es weights (Apache-2.0); recipes and code GPL-3.0-or-later | computed from the `model.voices.weight` / `model.frame_voices.weight` rows of F2 and M2 in tiny-voca-es @ `9898eaef…`. F2 and M2 are synthetic voices designed from text (Qwen3-TTS VoiceDesign), not recordings of people; æ-F1 and æ-M1 belong to no person and no voice is cloned |
 | tiny-voca architecture and training recipe | used by `lab/kaggle/` (not vendored) | Apache-2.0 | github.com/n4ze3m/tiny-voca |
 | ONNX Runtime Web 1.22.0 | loaded from jsDelivr at run time | MIT | `onnxruntime-web@1.22.0` |
 | ONNX Runtime Node 1.22.0 | `tools/` dev dependency (npm) | MIT | `onnxruntime-node@1.22.0` |
@@ -30,6 +31,14 @@ This project is not affiliated with or endorsed by the authors listed below. #op
 | --- | --- |
 | Piper voice `es_MX-ald-medium` ([rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) @ `7d1912925c997866f80a3948d2122926c87a6058`) and its dataset [rmcpantoja/Ald_Mexican_Spanish_speech_dataset](https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset) (Unlicense) | the speaker's consent is not documented; Piper's [COMMERCIAL_USE.md](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) flags the dataset as one "whose uploader may not hold the rights". Nothing from it is in this repo or loaded by the demo. See [ROADMAP](ROADMAP.md). |
 
+## Tools used only to check the de novo voices (not in this repo, not loaded by the demo)
+
+| tool | license | use |
+| --- | --- | --- |
+| resemblyzer (GE2E speaker encoder) | Apache-2.0 | speaker-similarity guardrail in `tools/denovo.py audio` |
+| faster-whisper with Whisper `base` | MIT | intelligibility (CER) check in `tools/denovo.py audio` |
+| onnx, onnxruntime, numpy, librosa | Apache-2.0 / MIT / BSD / ISC | building rows, local renders, pitch |
+
 ## Pinned SHA-256
 
 Model files (checked by `web/model.js` in the browser and by `tools/` in Node before use):
@@ -37,6 +46,13 @@ Model files (checked by `web/model.js` in the browser and by `tools/` in Node be
 ```
 b4a9ca3becb9c7e6138c96ca8f7dceae760ccccf9305fbea9a6990667ff23a6c  tiny-voca-es.onnx   (21,383,998 bytes)
 bec46d85ccf80f746f7052c8532c9e74d04c00763831620c47f5442b52afc05f  tiny-voca-es.json
+```
+
+De novo voice rows (SHA-256 of the two 192-float rows, little-endian float32, voices table then frame table):
+
+```
+f22a0eceaa665e0e041b952b19af38fb86b5422e212dc2b568b385f01a5198e1  voices/denovo/ae-F1.json
+8f682df50bdf135dfd233483eda65f857dd7ca3335993b1e5ef22eade33ed244  voices/denovo/ae-M1.json
 ```
 
 Front-end fingerprint recorded in `tiny-voca-es.json` (es-ES): `54572700c27c1563f4a58567cd3ec1b8b26e14b77ec670bf912b612b9e7623fa`.

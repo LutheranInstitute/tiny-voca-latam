@@ -10,6 +10,18 @@
 - **Limit:** pronunciation is Latin American; prosody and timbre are still the Madrid and
   Valladolid voices the model was trained on.
 
+## Phase 1.5 · shipped (2026-11-30) · de novo voices æ-F1 and æ-M1
+
+- Two synthetic voices that belong to no person, made from the model's own built-in synthetic voices (F2, M2):
+  blended embedding rows plus a seeded orthogonal offset in the frame table, with prosody (pitch_shift, pitch_range, speed)
+  in the recipe. `tools/denovo.py` builds and checks them; `web/denovo.js` appends the rows to the pinned model at run time.
+- Guardrail: frame rows far from F2/M2 (cosine ≤ 0.39); speaker similarity on renders 0.77–0.81 against the nearest
+  built-in voice, also when pitch-matched (threshold 0.85); Whisper-base CER 0.09 (built-ins 0.03–0.05).
+- **Open:** a native listener from Mexico and one from Guatemala should hear both before they are called finished;
+  intonation and accent are still the Castilian-trained model's (phase 1 limits apply). Rename freely.
+- English tiny-voca was not used: it is not pinned in this repo, and its speaker embeddings come from a separate
+  training run, so they do not share a space with tiny-voca-es.
+
 ## Phase 2 · not trained yet · native LATAM voices
 
 > **Status: not trained yet. Phase 2 now has a $0 path** (approved by Yael, 2026-11-29): the

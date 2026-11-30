@@ -31,6 +31,37 @@ es-ES : o l a , ¿ k o m o  e s t a s ? oɪ  a θ e m o s  u n  m u n d o .
 es-419: o l a , ¿ k o m o  e s t a s ? oɪ  a s e m o s  u n  m u n d o .
 ```
 
+## De novo voices · æ-F1 and æ-M1
+
+Two **synthetic voices that belong to no person**, made without recording or cloning anyone
+(*Ninguna voz se clona sin permiso de la persona*). They come only from what is already inside
+tiny-voca-es: its two built-in voices, F2 and M2, which were themselves designed from text
+descriptions (Qwen3-TTS VoiceDesign) and are not recordings of real people (see the model card).
+
+| voice | recipe (`voices/denovo/`) | median pitch | nearest built-in, speaker similarity\* | Whisper-base CER\*\* |
+| --- | --- | ---: | ---: | ---: |
+| **æ-F1 · voz de novo (mujer)** | [`ae-F1.json`](voices/denovo/ae-F1.json): 0.75 F2 + 0.25 M2, frame offset 2.0, seed 312 | 224 Hz | F2 0.785 (0.807 pitch-matched) | 0.093 |
+| **æ-M1 · voz de novo (hombre)** | [`ae-M1.json`](voices/denovo/ae-M1.json): 0.25 F2 + 0.75 M2, frame offset 1.9, seed 412, speed 0.95 | 121 Hz | M2 0.769 (0.798 pitch-matched) | 0.090 |
+
+\* resemblyzer (GE2E) cosine over 6 sentences; F2 vs M2 = 0.59, the same voice rendered twice ≈ 0.99; near-duplicate
+threshold 0.85 (a judgment call). \*\* F2 0.048, M2 0.032 on the same sentences. **Nobody has listened to them by ear yet.**
+
+**How.** The model picks a speaker from two embedding tables, `model.voices.weight` (phoneme encoder) and
+`model.frame_voices.weight` (frame-level pitch/energy/waveform stack), 2 × 192 each. A de novo voice is one more row in
+each: a weighted blend of the F2 and M2 rows, plus, in the frame table, an offset along a direction orthogonal to both
+(seeded, so it is reproducible). [`tools/denovo.py`](tools/denovo.py) builds the rows, checks them and writes the recipe
+JSON with the rows and their SHA-256. The browser ([`web/denovo.js`](web/denovo.js)) appends the two rows to the pinned,
+SHA-256-verified model in memory, so **no new model file is downloaded or redistributed**; Node does the same.
+
+```bash
+python tools/denovo.py build && python tools/denovo.py check   # rows regenerate; frame rows far from F2/M2
+python tools/denovo.py audio                                   # speaker-similarity + Whisper guardrail (CPU)
+node tools/render.mjs --voice ae-F1 --text "¿A qué hora sale la camioneta para Xela?" --out xela.wav
+```
+
+**License.** The rows are derived from tiny-voca-es weights (Apache-2.0); the recipes and code are GPL-3.0-or-later.
+Rename them freely; "æ-F1" / "æ-M1" are working names.
+
 ## Honest limits
 
 - **Phase 1 = Madrid-trained voices with a LATAM pronunciation map.** The sounds are Latin
@@ -63,7 +94,7 @@ const phones = phonemize("Hoy hacemos un mundo.", espeak.phonemize, { accent: "e
 
 ```bash
 cd tools && npm install
-npm test                       # inventory, no-θ, lexicon, renders F2/M2 × es-ES/es-419
+npm test                       # inventory, no-θ, lexicon, renders F2/M2 × es-ES/es-419, æ-F1/æ-M1
 node render.mjs --text "Vamos de Oaxaca a Xela." --voice M2 --accent es-419 --out xela.wav
 node render.mjs --samples ../samples
 ```
@@ -77,10 +108,11 @@ Nothing is uploaded. *Ninguna voz se clona sin permiso de la persona.* Training:
 ## Layout
 
 ```
-web/            browser demo (GitHub Pages): index.html, worker.js, latam.js, model.js
+web/            browser demo (GitHub Pages): index.html, worker.js, latam.js, model.js, denovo.js
+voices/denovo/  de novo voice recipes æ-F1, æ-M1 (rows + SHA-256; built by tools/denovo.py)
 web/espeak/     eSpeak NG 1.52.0 WebAssembly (GPL-3.0, vendored)
 web/vendor/     tiny-voca-es front end, sentence splitter, player (Apache-2.0, vendored)
-tools/          Node CLI + tests
+tools/          Node CLI + tests; denovo.py (de novo voices, Python, CPU)
 integrations/   ae-voice adapter
 lab/            phase 2 at $0: grabar/ (browser recorder + CC0 prompts), kaggle/ (training notebook)
 phase2/         LATAM voices plan (paid synthetic-teacher route): voices.json draft, scripts skeleton (not run)
@@ -92,6 +124,8 @@ phase2/         LATAM voices plan (paid synthetic-teacher route): voices.json dr
 - WASM eSpeak NG output is byte-identical to native `espeak-ng` 1.52.0 on the test corpus.
 - es-419 output for the reference sentence contains no θ; corpus has no θ, no ʎ, no out-of-range ids.
 - F2 and M2 render the reference sentence in both accents (non-silent, finite audio).
+- æ-F1 and æ-M1 (2026-11-30): rows regenerate bit-exactly; Python, Node and headless Chromium renders have the same
+  length and correlate ≈ 0.98 (the model draws noise inside the graph, so renders are never bit-identical).
 
 ## Credits
 
